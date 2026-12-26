@@ -4,226 +4,398 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>QazRikai — Мгновенный казахский словарь</title>
-    <meta name="description" content="Бесплатное расширение для Chrome. Перевод казахских слов на лету.">
+    <meta name="description" content="Бесплатное расширение для Chrome и Firefox. Перевод казахских слов на лету.">
     <link rel="icon" type="image/png" href="icon128.png">
     
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
     <style>
         :root {
-            --primary: #008DAD; /* Твой фирменный бирюзовый */
-            --accent: #FFC107;  /* Желтый для кнопок (стрелка лого) */
-            --dark: #1F2937;
-            --light: #F3F4F6;
+            --primary: #008DAD;
+            --accent: #F6C400;
+            --dark: #1a1a2e;
+            --bg-grey: #F4F4F5; /* Цвет фона Buy Me a Coffee */
+            --text: #2d3748;
+            --text-light: #718096;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
         body {
-            font-family: 'Inter', sans-serif;
-            margin: 0;
-            padding: 0;
-            color: var(--dark);
-            background-color: #ffffff;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            /* Фон всей страницы теперь серый */
+            background-color: var(--bg-grey);
             line-height: 1.6;
         }
 
         /* --- HEADER --- */
         header {
-            background-color: white;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            /* Шапка белая, чтобы выделяться на сером фоне */
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
             position: sticky;
             top: 0;
             z-index: 100;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
         }
+
         .nav-container {
-            max-width: 1100px;
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 15px 20px;
+            padding: 12px 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
+
         .logo {
             display: flex;
             align-items: center;
-            gap: 10px;
-            font-weight: 800;
-            font-size: 1.5rem;
-            color: var(--primary);
             text-decoration: none;
-        }
-        .logo img {
-            height: 40px;
-        }
-        .nav-links a {
-            text-decoration: none;
-            color: var(--dark);
-            margin-left: 20px;
-            font-weight: 600;
-            transition: 0.2s;
-        }
-        .nav-links a:hover {
-            color: var(--primary);
+            transition: opacity 0.3s ease;
         }
 
-        /* --- HERO SECTION --- */
-        .hero {
-            max-width: 1100px;
-            margin: 60px auto;
+        .logo:hover { opacity: 0.8; }
+
+        .logo img {
+            height: 50px;
+            width: auto;
+            display: block;
+        }
+
+        .header-actions, .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.2s;
+            font-size: 0.95rem;
+        }
+        
+        .nav-link:hover { color: var(--primary); }
+
+        /* Языки */
+        .lang-switcher {
+            display: flex;
+            gap: 4px;
+            background: #f0f0f0;
+            padding: 4px;
+            border-radius: 50px;
+        }
+
+        .lang-btn {
+            padding: 6px 12px;
+            border: none;
+            background: transparent;
+            color: var(--text-light);
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn.active {
+            background: white;
+            color: var(--dark);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .lang-btn:hover:not(.active) { color: var(--primary); }
+
+        /* --- BANNER (Узкий стиль) --- */
+        .banner-section {
+            padding: 20px 20px 0 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .banner-wrapper {
+            width: 100%;
+            max-width: 1200px;
+            height: 190px; /* Узкая высота */
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+            background-color: #e0e0e0; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .banner-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        /* --- HERO TEXT SECTION --- */
+        .hero-text-section {
+            max-width: 900px;
+            margin: 50px auto 60px;
             padding: 0 20px;
             text-align: center;
         }
+
         .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
             font-size: 3.5rem;
             margin-bottom: 20px;
             line-height: 1.1;
             color: var(--dark);
+            letter-spacing: -1px;
         }
-        .hero h1 span {
-            color: var(--primary);
+        
+        .hero h1 span { 
+            color: var(--primary); 
         }
+        
         .hero p {
             font-size: 1.25rem;
-            color: #6B7280;
-            max-width: 600px;
+            color: var(--text-light);
+            max-width: 650px;
             margin: 0 auto 40px auto;
         }
+        
         .btn-group {
             display: flex;
             justify-content: center;
             gap: 15px;
             flex-wrap: wrap;
+            margin-bottom: 60px;
         }
+        
         .btn {
-            display: inline-block;
-            padding: 15px 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 36px;
             border-radius: 50px;
-            font-weight: 600;
+            font-weight: 700;
             text-decoration: none;
-            transition: transform 0.2s;
+            transition: all 0.3s ease;
+            font-size: 1.05rem;
         }
-        .btn:hover {
+        
+        .btn-primary { 
+            background: var(--dark);
+            color: white; 
+            box-shadow: 0 10px 20px rgba(26, 26, 46, 0.15);
+        }
+        
+        .btn-primary:hover {
             transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(26, 26, 46, 0.25);
+            background: black;
         }
-        .btn-primary {
-            background-color: var(--primary);
-            color: white;
+        
+        /* Магазины ещё не открыты: вид кнопки есть, перехода нет */
+        .btn-soon, .btn-soon:hover {
+            cursor: default;
+            transform: none;
+            background: var(--dark);
         }
-        .btn-accent {
-            background-color: var(--accent);
+
+        .soon {
+            background: var(--accent);
             color: var(--dark);
+            border-radius: 50px;
+            padding: 2px 12px;
+            font-size: 0.8rem;
         }
-        .hero-image {
-            margin-top: 50px;
-            border-radius: 20px;
-            box-shadow: 0 20px 50px rgba(0, 141, 173, 0.2);
-            max-width: 100%;
-            border: 1px solid #e5e7eb;
+
+        .btn-accent { 
+            background: white; 
+            color: var(--dark); 
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+        }
+
+        .btn-accent:hover {
+            border-color: var(--dark);
+            background: #f8f9fa;
+        }
+
+        /* Демонстрация (Видео) */
+        .demo-container {
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 24px; /* Чуть больше скругление */
+            overflow: hidden;
+            box-shadow: 0 25px 80px -20px rgba(0, 0, 0, 0.15);
+            border: 8px solid white; /* Белая рамка, чтобы отделить от серого фона */
+            background: #ffffff;
+            position: relative;
+        }
+
+        .demo-video {
+            width: 100%;
+            height: auto;
+            display: block;
         }
 
         /* --- FEATURES --- */
         .features {
-            background-color: var(--light);
+            /* Фон наследуется (серый), карточки будут белыми */
             padding: 80px 20px;
+            margin-top: 60px;
         }
+        
         .container {
             max-width: 1100px;
             margin: 0 auto;
         }
+        
         .section-title {
             text-align: center;
-            font-size: 2rem;
-            margin-bottom: 50px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            color: var(--dark);
         }
+        
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 40px;
         }
+        
+        /* Карточки белые на сером фоне */
         .feature-card {
             background: white;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            padding: 40px 30px;
+            border-radius: 24px;
+            transition: transform 0.3s;
+            border: 1px solid rgba(0,0,0,0.02);
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
         }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+        }
+        
         .feature-icon {
             font-size: 2rem;
             color: var(--primary);
             margin-bottom: 20px;
+            display: inline-block;
+            background: rgba(0, 141, 173, 0.08);
+            width: 70px; height: 70px;
+            line-height: 70px;
+            border-radius: 50%;
         }
 
-        /* --- FORM SECTION --- */
-        .contribute {
-            padding: 80px 20px;
-            background-color: white;
+        /* --- CONTRIBUTE CTA --- */
+        .contribute-cta {
+            padding: 40px 20px 100px; /* Отступы с учетом серого фона */
+            text-align: center;
         }
-        .form-box {
-            max-width: 600px;
+        
+        .cta-box {
+            max-width: 800px;
             margin: 0 auto;
-            background: #f9fafb;
-            padding: 40px;
-            border-radius: 20px;
-            border: 1px solid #e5e7eb;
-        }
-        .form-group {
-            margin-bottom: 20px;
-        }
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-        }
-        .form-group input, .form-group textarea, .form-group select {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            font-size: 1rem;
-            box-sizing: border-box; /* Важно для отступов */
-        }
-        .form-group textarea {
-            height: 100px;
-            resize: vertical;
-        }
-        .submit-btn {
-            width: 100%;
-            padding: 15px;
-            background-color: var(--primary);
+            background: var(--dark);
             color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        .submit-btn:hover {
-            background-color: #00708a;
-        }
-        .status-msg {
-            margin-top: 15px;
-            text-align: center;
-            font-weight: 600;
-            display: none;
+            padding: 80px 40px;
+            border-radius: 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
         }
 
-        /* --- FOOTER --- */
-        footer {
-            background-color: var(--dark);
-            color: #9CA3AF;
-            padding: 40px 20px;
-            text-align: center;
+        .cta-box::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; width: 200px; height: 200px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            transform: translate(50%, -50%);
         }
-        footer a {
-            color: white;
-            margin: 0 10px;
+
+        .cta-box h2 { color: white; margin-bottom: 20px; }
+        .cta-box p { color: #a0aec0; margin-bottom: 40px; font-size: 1.1rem; }
+        
+        .btn-white {
+            background: white;
+            color: var(--dark);
+            padding: 16px 40px;
+            border-radius: 50px;
             text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .btn-white:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255,255,255,0.3);
         }
 
-        /* Адаптив для телефонов */
+        /* --- FOOTER (Белый, всплывающий) --- */
+        footer {
+            background: white;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            color: var(--text-light);
+            padding: 20px 30px;
+            text-align: center;
+        }
+
+        .footer-links {
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .footer-links a, .footer-links .static-text {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer-links a:hover { color: var(--primary); }
+        .footer-copyright { font-size: 0.8rem; color: #a0aec0; }
+
+        /* --- MEDIA QUERIES --- */
         @media (max-width: 768px) {
-            .hero h1 { font-size: 2.5rem; }
-            .nav-links { display: none; } /* Скроем меню на мобильных для простоты */
+            .nav-links { display: none; }
+            
+            .banner-wrapper {
+                height: 100px; 
+                border-radius: 16px;
+            }
+            
+            .hero h1 { font-size: 2.2rem; }
+            
+            .header-actions {
+                width: 100%;
+                justify-content: flex-end;
+            }
+
+            .cta-box { padding: 40px 20px; }
+            .btn { width: 100%; justify-content: center; }
+            
+            /* Убираем рамку видео на мобильных, чтобы больше места было */
+            .demo-container { border-width: 4px; }
         }
     </style>
 </head>
@@ -232,155 +404,215 @@
     <header>
         <div class="nav-container">
             <a href="#" class="logo">
-                <img src="icon128.png" alt="Logo">
-                <span>QazRikai</span>
+                <img src="logo.png" alt="QazRikai Logo">
             </a>
-            <nav class="nav-links">
-                <a href="#features">Возможности</a>
-                <a href="#contribute">Добавить слово</a>
-                <a href="https://github.com/QazRikai" target="_blank">GitHub</a>
-            </nav>
+
+            <div class="header-actions">
+                <nav class="nav-links">
+                    <a href="#features" class="nav-link" id="navFeatures">Возможности</a>
+                    <a href="/suggest" class="nav-link" id="navContribute">Вклад в проект</a>
+                </nav>
+
+                <div class="lang-switcher">
+                    <button class="lang-btn active" data-lang="kk">KZ</button>
+                    <button class="lang-btn" data-lang="ru">RU</button>
+                    <button class="lang-btn" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="ja">JP</button>
+                </div>
+            </div>
         </div>
     </header>
 
-    <section class="hero">
-        <h1>Понимай казахский <br><span>мгновенно</span></h1>
-        <p>Бесплатное расширение для браузера. Наведи курсор на любое слово и получи мгновенный перевод. Быстро, просто, open-source.</p>
+    <section class="banner-section">
+        <div class="banner-wrapper">
+            <img src="banner.png" alt="QazRikai Banner" class="banner-img">
+        </div>
+    </section>
+
+    <section class="hero hero-text-section">
+        <h1 id="heroTitle">Понимай казахский <br><span>мгновенно</span></h1>
+        <p id="heroSubtitle">Бесплатное расширение для браузера. Наведи курсор на любое слово и получи мгновенный перевод. Быстро и просто.</p>
         
         <div class="btn-group">
-            <a href="#" class="btn btn-primary"><i class="fab fa-chrome"></i> Скачать бесплатно</a>
-            <a href="https://www.buymeacoffee.com/qazrikai" target="_blank" class="btn btn-accent">☕ Поддержать проект</a>
+            <span class="btn btn-primary btn-soon"><i class="fab fa-chrome"></i> Chrome <span class="soon">Скоро</span></span>
+            <span class="btn btn-primary btn-soon"><i class="fab fa-firefox-browser"></i> Firefox <span class="soon">Скоро</span></span>
+            <a href="/suggest" class="btn btn-accent" id="btnSuggest">✏️ <span id="btnSuggestText">Предложить слово</span></a>
         </div>
-
-        <img src="banner.jpg" alt="QazRikai Demo" class="hero-image">
     </section>
 
     <section id="features" class="features">
         <div class="container">
-            <h2 class="section-title">Почему QazRikai?</h2>
+            <h2 class="section-title" id="featuresTitle">Почему QazRikai?</h2>
             <div class="grid">
                 <div class="feature-card">
                     <i class="fas fa-bolt feature-icon"></i>
-                    <h3>Молниеносно</h3>
-                    <p>Никаких кликов. Просто наведи мышку, и перевод появится во всплывающем окне.</p>
+                    <h3 id="feat1Title">Молниеносно</h3>
+                    <p id="feat1Desc">Никаких кликов. Просто наведи мышку, и перевод появится во всплывающем окне.</p>
                 </div>
                 <div class="feature-card">
                     <i class="fas fa-database feature-icon"></i>
-                    <h3>Огромная база</h3>
-                    <p>Более 40,000 слов и фраз. Работает даже со сложными окончаниями.</p>
+                    <h3 id="feat2Title">Огромная база</h3>
+                    <p id="feat2Desc">Более 22 000 слов и выражений. Работает даже со сложными окончаниями.</p>
                 </div>
                 <div class="feature-card">
-                    <i class="fas fa-code feature-icon"></i>
-                    <h3>Open Source</h3>
-                    <p>Честный код. Мы не следим за вами. Проект открыт на GitHub для всех.</p>
+                    <i class="fas fa-user-shield feature-icon"></i>
+                    <h3 id="feat3Title">Без слежки</h3>
+                    <p id="feat3Desc">Мы не следим за вами. Словарь хранится внутри расширения, страницы, которые вы читаете, никуда не отправляются.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="contribute" class="contribute">
-        <div class="container">
-            <h2 class="section-title">Помоги улучшить словарь</h2>
-            <p style="text-align: center; margin-bottom: 30px; color: #666;">
-                Не нашел слово? Нашел ошибку? Отправь нам, и мы добавим это в базу.
+    <section class="contribute-cta">
+        <div class="cta-box">
+            <h2 id="ctaTitle">Твой вклад важен</h2>
+            <p id="ctaDesc">
+                Нашел ошибку? Знаешь слово, которого у нас нет? <br>
+                Твой вклад поможет тысячам людей лучше понимать язык.
             </p>
-            
-            <div class="form-box">
-                <form id="suggestionForm">
-                    <div class="form-group">
-                        <label>Тип заявки</label>
-                        <select name="type" required>
-                            <option value="new_word">Предложить новое слово</option>
-                            <option value="correction">Сообщить об ошибке</option>
-                            <option value="feedback">Отзыв / Другое</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Слово или фраза (Content Main)</label>
-                        <input type="text" name="content_main" placeholder="Например: Сәлем" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Перевод или суть (Content Sub)</label>
-                        <input type="text" name="content_sub" placeholder="Например: Привет / Hello">
-                    </div>
-
-                    <div class="form-group">
-                        <label>Комментарий (Extra)</label>
-                        <textarea name="extra" placeholder="Дополнительные детали..."></textarea>
-                    </div>
-                    
-                    <div class="form-group">
-                        <label>Ваш Email (необязательно)</label>
-                        <input type="email" name="email" placeholder="name@example.com">
-                    </div>
-
-                    <input type="hidden" name="lang" value="kk">
-
-                    <button type="submit" class="submit-btn">Отправить 🚀</button>
-                    <div id="statusMessage" class="status-msg"></div>
-                </form>
-            </div>
+            <a href="/suggest" class="btn-white">
+                <span id="ctaBtn">Перейти к форме 🚀</span>
+            </a>
         </div>
     </section>
 
     <footer>
-        <p>&copy; 2025 QazRikai. Developed in Tokyo 🇯🇵</p>
-        <p>
-            <a href="mailto:support@qazrikai.com">Контакты</a>
-            <a href="https://github.com/QazRikai" target="_blank">GitHub</a>
-            <a href="https://www.buymeacoffee.com/qazrikai" target="_blank">Donate</a>
-        </p>
+        <div class="footer-links">
+            <span class="static-text"><i class="fas fa-envelope"></i> support@qazrikai.com</span>
+            <a href="https://www.buymeacoffee.com/qazrikai" target="_blank"><i class="fas fa-coffee"></i> Donate</a>
+            <a href="https://github.com/QazRikai" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+        </div>
+        <p class="footer-copyright">&copy; 2026 QazRikai. Developed in Tokyo 🇯🇵</p>
     </footer>
 
     <script>
-        const form = document.getElementById('suggestionForm');
-        const statusMsg = document.getElementById('statusMessage');
+        // === ПЕРЕВОДЫ ===
+        const translations = {
+            'kk': {
+                navFeatures: 'Мүмкіндіктер',
+                navContribute: 'Жобаға үлес қосу',
+                heroTitle: 'Қазақ тілін <br><span>лезде түсін</span>',
+                heroSubtitle: 'Тегін браузер кеңейтімі. Кез келген сөзге тінтуірді апарып, аудармасын алыңыз. Жылдам әрі қарапайым.',
+                soon: 'Жақында',
+                btnSuggestText: 'Сөз ұсыну',
+                featuresTitle: 'Неге QazRikai?',
+                feat1Title: 'Найзағайдай жылдам',
+                feat1Desc: 'Ешқандай басудың қажеті жоқ. Тінтуірді апарсаңыз болғаны, аударма қалқымалы терезеде пайда болады.',
+                feat2Title: 'Ауқымды база',
+                feat2Desc: '22 000-нан астам сөз бен тіркес. Күрделі жалғаулары бар сөздермен де жұмыс істейді.',
+                feat3Title: 'Бақылаусыз',
+                feat3Desc: 'Біз сізді бақыламаймыз. Сөздік кеңейтімнің ішінде сақталады, оқыған беттеріңіз ешқайда жіберілмейді.',
+                ctaTitle: 'Сіздің үлесіңіз маңызды',
+                ctaDesc: 'Қате таптыңыз ба? Сөздікте жоқ сөзді білесіз бе?<br>Сіздің көмегіңіз мыңдаған адамға тілді жақсырақ түсінуге септігін тигізеді.',
+                ctaBtn: 'Ұсыныс формасына өту 🚀'
+            },
+            'ru': {
+                navFeatures: 'Возможности',
+                navContribute: 'Вклад в проект',
+                heroTitle: 'Понимай казахский <br><span>мгновенно</span>',
+                heroSubtitle: 'Бесплатное расширение для браузера. Наведи курсор на любое слово и получи мгновенный перевод. Быстро и просто.',
+                soon: 'Скоро',
+                btnSuggestText: 'Предложить слово',
+                featuresTitle: 'Почему QazRikai?',
+                feat1Title: 'Молниеносно',
+                feat1Desc: 'Никаких кликов. Просто наведи мышку, и перевод появится во всплывающем окне.',
+                feat2Title: 'Огромная база',
+                feat2Desc: 'Более 22 000 слов и выражений. Работает даже со сложными окончаниями слов.',
+                feat3Title: 'Без слежки',
+                feat3Desc: 'Мы не следим за вами. Словарь хранится внутри расширения, страницы, которые вы читаете, никуда не отправляются.',
+                ctaTitle: 'Твой вклад важен',
+                ctaDesc: 'Нашел ошибку? Знаешь слово, которого у нас нет? <br>Твой вклад поможет тысячам людей лучше понимать язык.',
+                ctaBtn: 'Перейти к форме 🚀'
+            },
+            'en': {
+                navFeatures: 'Features',
+                navContribute: 'Contribute',
+                heroTitle: 'Understand Kazakh <br><span>instantly</span>',
+                heroSubtitle: 'Free browser extension. Hover over any word to get an instant translation. Fast and simple.',
+                soon: 'Coming soon',
+                btnSuggestText: 'Suggest a Word',
+                featuresTitle: 'Why QazRikai?',
+                feat1Title: 'Lightning Fast',
+                feat1Desc: 'No clicks needed. Just hover your mouse, and the translation appears in a popup.',
+                feat2Title: 'Huge Database',
+                feat2Desc: 'Over 22,000 words and phrases. Works even with complex word endings.',
+                feat3Title: 'No tracking',
+                feat3Desc: 'We don\'t track you. The dictionary is stored inside the extension, and the pages you read are never sent anywhere.',
+                ctaTitle: 'Your contribution matters',
+                ctaDesc: 'Found a bug? Know a word we miss? <br>Your help will enable thousands to understand the language better.',
+                ctaBtn: 'Go to form 🚀'
+            },
+            'ja': {
+                navFeatures: '機能',
+                navContribute: '貢献する',
+                heroTitle: 'カザフ語を<br><span>瞬時に理解</span>',
+                heroSubtitle: '無料のブラウザ拡張機能。単語にカーソルを合わせるだけで、瞬時に翻訳が表示されます。高速でシンプル。',
+                soon: '近日公開',
+                btnSuggestText: '単語を提案',
+                featuresTitle: 'QazRikaiを選ぶ理由',
+                feat1Title: '稲妻のように速い',
+                feat1Desc: 'クリック不要。マウスを合わせるだけで、ポップアップに翻訳が表示されます。',
+                feat2Title: '巨大なデータベース',
+                feat2Desc: '22,000以上の単語とフレーズ。複雑な語尾変化にも対応しています。',
+                feat3Title: '追跡なし',
+                feat3Desc: '追跡はしません。辞書は拡張機能の中に保存され、閲覧中のページがどこかに送信されることはありません。',
+                ctaTitle: 'あなたの貢献が重要です',
+                ctaDesc: 'バグを見つけましたか？ 辞書にない単語を知っていますか？<br>あなたの協力が、何千人もの人々の学習を助けます。',
+                ctaBtn: '提案フォームへ 🚀'
+            }
+        };
 
-        // Твоя ссылка на скрипт, которую ты прислал
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzTgt9iW0V-XE3mCgfm09LYcsda0_lVpnUeyG5SKaiqiYhxTSjPHw6zNTlxxmrIIVDz/exec';
+        // === ЛОГИКА ЯЗЫКОВ ===
+        let currentLang = 'ru';
 
-        form.addEventListener('submit', e => {
-            e.preventDefault();
+        function updateLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('qazrikai_lang', lang);
+            const t = translations[lang];
+
+            document.getElementById('navFeatures').textContent = t.navFeatures;
+            document.getElementById('navContribute').textContent = t.navContribute;
+            document.getElementById('heroTitle').innerHTML = t.heroTitle;
+            document.getElementById('heroSubtitle').textContent = t.heroSubtitle;
+            document.querySelectorAll('.soon').forEach(el => el.textContent = t.soon);
+            document.getElementById('btnSuggestText').textContent = t.btnSuggestText;
+            document.getElementById('featuresTitle').textContent = t.featuresTitle;
             
-            // Визуальный эффект загрузки
-            const btn = form.querySelector('.submit-btn');
-            const originalText = btn.innerText;
-            btn.innerText = 'Отправка...';
-            btn.disabled = true;
+            document.getElementById('feat1Title').textContent = t.feat1Title;
+            document.getElementById('feat1Desc').textContent = t.feat1Desc;
+            document.getElementById('feat2Title').textContent = t.feat2Title;
+            document.getElementById('feat2Desc').textContent = t.feat2Desc;
+            document.getElementById('feat3Title').textContent = t.feat3Title;
+            document.getElementById('feat3Desc').textContent = t.feat3Desc;
+            
+            document.getElementById('ctaTitle').textContent = t.ctaTitle;
+            document.getElementById('ctaDesc').innerHTML = t.ctaDesc;
+            document.getElementById('ctaBtn').textContent = t.ctaBtn;
+        }
 
-            // Собираем данные
-            const formData = new FormData(form);
-            const data = {};
-            formData.forEach((value, key) => data[key] = value);
+        function detectLanguage() {
+            const savedLang = localStorage.getItem('qazrikai_lang');
+            if (savedLang && translations[savedLang]) return savedLang;
+            
+            const browserLang = navigator.language.toLowerCase();
+            if (browserLang.startsWith('kk')) return 'kk';
+            if (browserLang.startsWith('en')) return 'en';
+            if (browserLang.startsWith('ja')) return 'ja';
+            return 'ru'; // Default
+        }
 
-            // Отправляем
-            fetch(SCRIPT_URL, {
-                method: 'POST',
-                // Важный хак для CORS: отправляем как text/plain, но внутри JSON
-                body: JSON.stringify(data),
-                headers: { "Content-Type": "text/plain;charset=utf-8" }
-            })
-            .then(response => response.json())
-            .then(result => {
-                if(result.result === 'success') {
-                    statusMsg.innerText = "✅ Спасибо! Мы получили ваше сообщение.";
-                    statusMsg.style.color = "green";
-                    form.reset();
-                } else {
-                    throw new Error(result.error);
-                }
-            })
-            .catch(error => {
-                console.error('Error!', error);
-                statusMsg.innerText = "⚠️ Ошибка при отправке. Попробуйте позже.";
-                statusMsg.style.color = "red";
-            })
-            .finally(() => {
-                statusMsg.style.display = 'block';
-                btn.innerText = originalText;
-                btn.disabled = false;
+        currentLang = detectLanguage();
+        updateLanguage(currentLang);
+        
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.classList.remove('active');
+            if(btn.dataset.lang === currentLang) btn.classList.add('active');
+            
+            btn.addEventListener('click', function() {
+                const lang = this.dataset.lang;
+                document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                updateLanguage(lang);
             });
         });
     </script>
