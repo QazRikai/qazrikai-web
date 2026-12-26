@@ -481,6 +481,7 @@
             <span class="static-text"><i class="fas fa-envelope"></i> support@qazrikai.com</span>
             <a href="https://www.buymeacoffee.com/qazrikai" target="_blank"><i class="fas fa-coffee"></i> Donate</a>
             <a href="https://github.com/QazRikai" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            <a href="/privacy"><i class="fas fa-lock"></i> <span id="footerPrivacy">Конфиденциальность</span></a>
         </div>
         <p class="footer-copyright">&copy; 2026 QazRikai. Developed in Tokyo 🇯🇵</p>
     </footer>
@@ -489,6 +490,7 @@
         // === ПЕРЕВОДЫ ===
         const translations = {
             'kk': {
+                privacy: 'Құпиялық саясаты',
                 navFeatures: 'Мүмкіндіктер',
                 navContribute: 'Жобаға үлес қосу',
                 heroTitle: 'Қазақ тілін <br><span>лезде түсін</span>',
@@ -507,6 +509,7 @@
                 ctaBtn: 'Ұсыныс формасына өту 🚀'
             },
             'ru': {
+                privacy: 'Конфиденциальность',
                 navFeatures: 'Возможности',
                 navContribute: 'Вклад в проект',
                 heroTitle: 'Понимай казахский <br><span>мгновенно</span>',
@@ -525,6 +528,7 @@
                 ctaBtn: 'Перейти к форме 🚀'
             },
             'en': {
+                privacy: 'Privacy',
                 navFeatures: 'Features',
                 navContribute: 'Contribute',
                 heroTitle: 'Understand Kazakh <br><span>instantly</span>',
@@ -543,6 +547,7 @@
                 ctaBtn: 'Go to form 🚀'
             },
             'ja': {
+                privacy: 'プライバシー',
                 navFeatures: '機能',
                 navContribute: '貢献する',
                 heroTitle: 'カザフ語を<br><span>瞬時に理解</span>',
@@ -568,6 +573,7 @@
         function updateLanguage(lang) {
             currentLang = lang;
             localStorage.setItem('qazrikai_lang', lang);
+            document.getElementById('footerPrivacy').textContent = translations[lang].privacy;
             const t = translations[lang];
 
             document.getElementById('navFeatures').textContent = t.navFeatures;

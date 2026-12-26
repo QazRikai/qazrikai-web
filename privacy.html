@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QazRikai — Конфиденциальность / Privacy Policy</title>
+    <meta name="description" content="Какие данные видит расширение QazRikai. What data the QazRikai extension sees.">
+    <link rel="icon" type="image/png" href="icon128.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #008DAD;
+            --accent: #F6C400;
+            --dark: #1a1a2e;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --text: #2d3748;
+            --text-light: #718096;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--text);
+            background: linear-gradient(180deg, var(--light) 0%, white 50%);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 141, 173, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 141, 173, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo img {
+            height: 35px;
+            filter: drop-shadow(0 2px 8px rgba(0, 141, 173, 0.2));
+        }
+
+        .btn-home {
+            padding: 10px 24px;
+            background: var(--accent);
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-home:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(246, 196, 0, 0.3);
+        }
+
+        main {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 30px;
+        }
+
+        section {
+            background: white;
+            padding: 35px;
+            margin-bottom: 24px;
+            border-radius: 25px;
+            border: 2px solid rgba(0, 141, 173, 0.1);
+            box-shadow: 0 10px 40px rgba(0, 141, 173, 0.1);
+        }
+
+        h1, h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.6rem;
+            line-height: 1.3;
+            margin-bottom: 16px;
+            color: var(--dark);
+        }
+
+        section p + p { margin-top: 14px; }
+        section a { color: var(--primary); }
+
+        footer {
+            background: var(--dark);
+            color: #a0aec0;
+            padding: 20px 30px;
+            text-align: center;
+            
+        }
+
+        .footer-links {
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-links a, 
+        .footer-links .static-text {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .footer-links .static-text {
+            cursor: text; /* Чтобы было понятно, что это текст, а не ссылка */
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-copyright {
+            font-size: 0.85rem;
+            color: #6b7280;
+            margin-top: 10px;
+        }
+
+        @media (max-width: 768px) {
+            main { margin: 24px auto; padding: 0 16px; }
+            section { padding: 24px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="/" class="logo">
+                <img src="logo.png" alt="QazRikai Logo">
+            </a>
+            <a href="/" class="btn-home">qazrikai.com</a>
+        </div>
+    </header>
+
+    <main>
+        <section lang="ru" id="ru">
+            <h1>Конфиденциальность QazRikai</h1>
+            <p><strong>Расширение.</strong> Чтобы показать перевод, расширение читает текст рядом с курсором и ищет слово в словаре, который лежит внутри самого расширения. Этот текст не сохраняется и никуда не отправляется. Расширение не собирает личные данные, историю посещений и статистику. Настройки (язык, место окна, клавиша, разбор окончаний) хранятся в вашем браузере.</p>
+            <p><strong>Форма на сайте.</strong> Если вы отправляете слово или отзыв через форму, мы получаем то, что вы в ней написали. Адрес почты указывать необязательно, он нужен только для ответа. Форма работает через сервисы Google. Мы не продаем эти данные и не передаем их для рекламы. Чтобы удалить свое сообщение, напишите на <a href="mailto:support@qazrikai.com">support@qazrikai.com</a>.</p>
+        </section>
+        <section lang="en" id="en">
+            <h2>QazRikai Privacy Policy</h2>
+            <p><strong>The extension.</strong> To show a translation, the extension reads the text near the cursor and looks the word up in a dictionary stored inside the extension itself. This text is not saved and not sent anywhere. The extension does not collect personal data, browsing history or usage statistics. Your settings (language, popup position, activation key, grammar labels) are stored in your browser.</p>
+            <p><strong>The form on this site.</strong> If you send a word or feedback through the form, we receive what you wrote in it. Your email address is optional and is used only to reply. The form runs on Google services. We do not sell this data or share it for advertising. To have your message deleted, write to <a href="mailto:support@qazrikai.com">support@qazrikai.com</a>.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <span class="static-text"><i class="fas fa-envelope"></i> support@qazrikai.com</span>
+            
+            <a href="https://www.buymeacoffee.com/qazrikai" target="_blank"><i class="fas fa-coffee"></i> Donate</a>
+            <a href="https://github.com/QazRikai" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            <a href="/privacy"><i class="fas fa-lock"></i> Конфиденциальность / Privacy</a>
+        </div>
+        <p class="footer-copyright">&copy; 2026 QazRikai</p>
+    </footer>
+
+</body>
+</html>

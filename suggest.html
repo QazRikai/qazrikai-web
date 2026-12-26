@@ -513,6 +513,7 @@
             
             <a href="https://www.buymeacoffee.com/qazrikai" target="_blank"><i class="fas fa-coffee"></i> Donate</a>
             <a href="https://github.com/QazRikai" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+            <a href="/privacy"><i class="fas fa-lock"></i> <span id="footerPrivacy">Конфиденциальность</span></a>
         </div>
         <p class="footer-copyright">&copy; 2026 QazRikai</p>
     </footer>
@@ -549,6 +550,7 @@
 
         const translations = {
             'kk': {
+                privacy: 'Құпиялық саясаты',
                 btnHome: 'Жоба туралы',
                 switcherTitle: 'Немесе басқа түрді таңдаңыз:',
                 btnBug: '🐛 Ақаулық туралы хабарлау',
@@ -587,6 +589,7 @@
                 placeholderFeedback: 'Сіздің пікіріңіз, ұсыныстарыңыз немесе алғыс сөздеріңіз...',
             },
             'ru': {
+                privacy: 'Конфиденциальность',
                 btnHome: 'О проекте',
                 switcherTitle: 'Или выберите другой тип обращения:',
                 btnBug: '🐛 Сообщить о баге',
@@ -625,6 +628,7 @@
                 placeholderFeedback: 'Ваш отзыв, предложения или слова благодарности...',
             },
             'en': {
+                privacy: 'Privacy',
                 btnHome: 'About Project',
                 switcherTitle: 'Or choose another type:',
                 btnBug: '🐛 Report a Bug',
@@ -663,6 +667,7 @@
                 placeholderFeedback: 'Your feedback, suggestions, or words of appreciation...',
             },
             'ja': {
+                privacy: 'プライバシー',
                 btnHome: 'プロジェクトについて',
                 switcherTitle: 'または別のタイプを選択:',
                 btnBug: '🐛 バグを報告',
@@ -705,6 +710,7 @@
         function updateLanguage(lang) {
             currentLang = lang;
             localStorage.setItem('qazrikai_lang', lang);
+            document.getElementById('footerPrivacy').textContent = translations[lang].privacy;
             const t = translations[lang];
             
             document.getElementById('btnHome').textContent = t.btnHome;
