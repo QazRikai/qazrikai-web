@@ -1,914 +1,413 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QazRikai — Предложить слово</title>
-    <meta name="description" content="Предложи новое слово или сообщи об ошибке">
-    <link rel="icon" type="image/png" href="icon128.png">
-    
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QazRikai: Предложить слово</title>
+<meta name="description" content="Нашёл ошибку или слово, которого у нас нет? Напиши, верблюд доставит.">
+<link rel="canonical" href="https://qazrikai.com/suggest">
+<link rel="icon" type="image/png" href="icon128.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QazRikai">
+<meta property="og:url" content="https://qazrikai.com/suggest">
+<meta property="og:title" content="QazRikai: Предложить слово">
+<meta property="og:description" content="Нашёл ошибку или слово, которого у нас нет? Напиши, верблюд доставит.">
+<meta property="og:image" content="https://qazrikai.com/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;900&display=swap">
+<style>
+body{margin:0;background:#2FBFE3}
+p{text-wrap:pretty}h1:lang(ja),h2:lang(ja),h3:lang(ja){word-break:auto-phrase}
+a{color:#0B2A3C}a:hover{color:#E5322D}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.stage{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,1440px);container-type:inline-size;z-index:1}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.narrow,.narrowonly{display:none}
+.at{position:absolute;left:calc(var(--x)/1440*100%);top:calc(var(--y)/var(--h)*100%);transform:translate(-50%,-50%)}
+.stage:has(.wd:hover,.wd:focus-visible){z-index:3}.at:hover,.at:focus-visible,.at:focus-within{z-index:9}
+.wd{font:700 clamp(15px,1.62cqw,23px)/1.2 Onest,sans-serif;color:#0B2A3C;border:0;cursor:pointer;white-space:nowrap;text-align:left}
+.wd:focus-visible{outline:3px solid #0B2A3C;outline-offset:3px}
+.label{background:#fff;border-radius:.45em;padding:.16em .55em .22em}
+.say{position:relative;background:transparent;border-radius:.3em;padding:.08em .22em .12em}
+.wd:hover,.wd:focus-visible,.wd.on{background:#FFD21F}
+.bubble{background:#fff;border-radius:1.2em;padding:.5em .75em;font-size:clamp(15px,1.62cqw,23px);white-space:nowrap}
+.bubble::after{content:"";position:absolute;top:calc(100% - 2px);left:var(--tail);width:1.1em;height:.8em;background:#fff;clip-path:polygon(0 0,100% 0,60% 100%)}
+.pop{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);width:max-content;min-width:180px;max-width:300px;box-sizing:border-box;background:#fff;border-radius:16px;padding:12px 17px 14px;box-shadow:0 14px 34px rgba(11,42,60,.28);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .18s;z-index:9;white-space:normal;text-align:left;display:block}
+.pop.down{bottom:auto;top:calc(100% + 10px)}.pop.left{left:-8px;transform:none}.pop.right{left:auto;right:-8px;transform:none}
+.wd:hover>.pop,.wd:focus-visible>.pop,.pop.open{opacity:1;visibility:visible}
+.popw{display:block;font:700 25px/1.2 Onest,sans-serif;color:#0B2A3C;padding-bottom:7px;border-bottom:1px solid #D8E3E8}
+.row{display:flex;align-items:baseline;gap:10px;padding-top:7px;font:500 18px/1.3 Onest,sans-serif;color:#1F2937}
+.tag{border-radius:5px;padding:2px 8px;font-size:13px;font-weight:700;white-space:nowrap}
+.gram{display:block;margin-top:8px;padding-top:7px;border-top:1px dashed #C4D3DA;font:400 15px/1.4 Onest,sans-serif;color:#4A6172}
+.gram b{color:#4B4BC4;white-space:nowrap}
+.hl{display:inline-block;line-height:1.12;background:#FFD21F;padding:0 12px 4px;margin-left:-12px;border-radius:10px}
+.btn{display:inline-block;background:#0B2A3C;color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:15px 24px;border-radius:40px}
+.btn:hover{color:#FFD21F}
+.foot a{color:#fff}.foot a:hover{color:#FFD21F}
+@media (max-width:760px){
+.nav{display:none}.logo{height:34px!important;margin-left:-8px}.lang button{min-width:38px!important}
+.stage{position:relative;left:0;transform:none;width:100%}
+.narrow{display:block}.wide,.wideonly{display:none!important}.narrowonly{display:block}
+.at{left:calc(var(--px)/390*100%);top:calc(var(--py)/var(--ph)*100%)}
+.wd,.bubble{font-size:clamp(13px,3.8cqw,28px)}
+.bubble{padding:.4em .5em}
+.wd{pointer-events:none}
+}
+@media (max-width:880px){.nav{display:none}}
+@media (prefers-reduced-motion:reduce){.pop{transition:none}}
 
-    <style>
-        :root {
-            --primary: #008DAD;
-            --accent: #F6C400;
-            --dark: #1a1a2e;
-            --light: #f8f9fa;
-            --white: #ffffff;
-            --text: #2d3748;
-            --text-light: #718096;
-        }
+.hero{height:max(430px,min(32vw,460px))}.stage{aspect-ratio:1440/460}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:26px;align-items:start}
+.sheet{background:#fff;border-radius:28px;padding:32px 36px 38px}.sheet form{display:flex;flex-direction:column;gap:22px;margin-top:28px}
+.tabs{display:flex;gap:6px;background:#EAF6FA;border-radius:40px;padding:6px}
+.tab{flex:1 1 0;border:0;border-radius:40px;background:transparent;color:#3B5A6B;font:700 17px/1.2 Onest,sans-serif;padding:13px 10px 14px;cursor:pointer}.tab.on{background:#FFD21F;color:#0B2A3C}.tab:hover:not(.on){background:#D3EDF6}
+.fld{display:flex;flex-direction:column;gap:8px}.lb{font-weight:700;font-size:18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.opt{font-weight:400;font-size:15px;color:#4A6172}
+.in{box-sizing:border-box;width:100%;border:2px solid #C5DCE5;border-radius:16px;background:#F7FCFE;padding:13px 17px 14px;font:500 18px/1.4 Onest,sans-serif;color:#0B2A3C;resize:vertical}.in::placeholder{color:#5F7885;opacity:1;font-weight:400}
+.in:hover{border-color:#8FCBE0}.in:focus{outline:none;border-color:#1A8DBB;background:#fff;box-shadow:0 0 0 4px rgba(47,191,227,.25)}
+.drop{position:relative;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;border:2px dashed #1A8DBB;border-radius:16px;background:#F7FCFE;padding:18px;font-size:18px;cursor:pointer}.drop:hover{background:#EAF6FA}.drop:focus-within{box-shadow:0 0 0 4px rgba(47,191,227,.25)}
+.fi{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}.help{color:#4A6172;font-size:15px}
+.file{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#E6F6D0;border-radius:14px;padding:8px 8px 8px 16px}.fn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}.x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#fff;color:#0B2A3C;font:700 17px Onest,sans-serif;cursor:pointer}
+.bad{background:#FFE4DE;color:#8A1D12;font-weight:700;font-size:17px;line-height:1.4;border-radius:14px;padding:12px 16px}
+.send{font-size:19px;padding:17px 34px 18px;align-self:flex-start}
+.side{display:flex;flex-direction:column;gap:18px}.note{background:#fff;border-radius:24px;padding:22px 24px 24px}.note.yel{background:#FFD21F}.note h3{margin:0 0 12px;font-weight:700;font-size:21px;line-height:1.2}.note p{margin:0;font-size:17px;line-height:1.5}
+.list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:17px;line-height:1.45}.list li{position:relative;padding-left:27px}.list li::before{content:"";position:absolute;left:3px;top:.42em;width:11px;height:11px;background:#E1302A;transform:rotate(45deg);border-radius:2px}
+.thanks{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}.thanks>svg{width:min(100%,440px);height:auto;display:block}.thanks p{margin:0;font-size:19px;line-height:1.5;max-width:460px}.thanks .send{align-self:center;margin-top:10px}
+.hey{position:absolute;top:0;left:50%;margin-left:-18px;background:#fff;border:3px solid #0B2A3C;border-radius:22px;padding:6px 18px 9px;font-weight:700;font-size:22px}
+@media (max-width:1000px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.hero{height:auto}.stage{aspect-ratio:390/220;margin-top:10px}.sheet{padding:16px 16px 24px;border-radius:24px;margin:0 -6px}.tabs{flex-direction:column;border-radius:24px}.tab{padding:14px 12px;flex:none}.send{align-self:stretch;text-align:center}.sheet form{margin-top:22px;gap:20px}.hey{font-size:18px}}
+[hidden]{display:none!important}.rows{display:contents}
+.lang button{border:0;background:transparent;color:#3B5A6B;font:700 14px Onest,sans-serif;min-width:44px;height:40px;border-radius:40px;cursor:pointer}.lang button.cur{background:#0B2A3C;color:#fff}
+.tag.n,.tag0.n{background:#DCFCE7;color:#0F6B31}.tag.v,.tag0.v{background:#DBEAFE;color:#1E40AF}.tag.p,.tag0.p{background:#FAE8FF;color:#86198F}.tag.o,.tag0.o{background:#E5E9F5;color:#3A4470}
+[lang=ja],[lang=ja] *{font-family:Onest,"Noto Sans JP","Hiragino Sans","Yu Gothic",Meiryo,sans-serif!important}
+[lang=ja],[lang=ja] .btn,[lang=ja] .think,[lang=ja] .bubble{line-height:1.275}
+[lang=ja] .hl{padding:.1em 12px 0}
+[lang=ja] .tag{padding:3px 8px 1px}
+[lang=ja] .btn{padding-top:16px;padding-bottom:14px}
+[lang=ja] .btn.send{padding-top:19px;padding-bottom:16px}
+[lang=ja] .tab{padding-top:15px;padding-bottom:12px}
+[lang=ja] .b:not(.demo){padding-top:16px;padding-bottom:14px}
+@media (max-width:760px){[lang=ja] .b:not(.demo){padding-top:14px;padding-bottom:11px}[lang=ja] .tab{padding-top:16px;padding-bottom:12px}}
+[lang=ja] .think{padding:.64em 1.1em .46em}
+[lang=ja] .ask span{padding-top:2px}
+[lang=ja] .soon{padding-top:5px;padding-bottom:3px}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'DM Sans', sans-serif;
-            color: var(--text);
-            background: linear-gradient(180deg, var(--light) 0%, white 50%);
-            line-height: 1.6;
-            min-height: 100vh;
-        }
-
-        /* --- HEADER --- */
-        header {
-            background-color: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 2px 20px rgba(0, 141, 173, 0.08);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid rgba(0, 141, 173, 0.1);
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-            transition: transform 0.3s ease;
-        }
-
-        .logo:hover {
-            transform: scale(1.05);
-        }
-
-        .logo img {
-            height: 35px;
-            filter: drop-shadow(0 2px 8px rgba(0, 141, 173, 0.2));
-        }
-
-        .header-actions {
-            display: flex;
-            gap: 20px;
-            align-items: center;
-        }
-
-        .lang-switcher {
-            display: flex;
-            gap: 8px;
-            background: white;
-            padding: 8px;
-            border-radius: 50px;
-            border: 2px solid var(--primary);
-        }
-
-        .lang-btn {
-            padding: 8px 16px;
-            border: none;
-            background: transparent;
-            color: var(--text);
-            font-weight: 600;
-            font-size: 0.9rem;
-            cursor: pointer;
-            border-radius: 50px;
-            transition: all 0.3s ease;
-        }
-
-        .lang-btn.active {
-            background: var(--primary);
-            color: white;
-        }
-
-        .lang-btn:hover:not(.active) {
-            background: rgba(0, 141, 173, 0.1);
-        }
-
-        .btn-home {
-            padding: 10px 24px;
-            background: var(--accent);
-            color: var(--dark);
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        .btn-home:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(246, 196, 0, 0.3);
-        }
-
-        /* --- MAIN CONTAINER --- */
-        .main-container {
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 0 30px 40px;
-        }
-
-        /* --- FORM SECTION --- */
-        .form-container {
-            background: white;
-            padding: 35px;
-            border-radius: 25px;
-            box-shadow: 0 10px 40px rgba(0, 141, 173, 0.1);
-            border: 2px solid rgba(0, 141, 173, 0.1);
-            margin-bottom: 20px;
-        }
-
-        .form-title {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.6rem;
-            margin-bottom: 8px;
-            color: var(--dark);
-        }
-
-        .form-title-secondary {
-            display: block;
-            font-size: 1.2rem;
-            color: var(--primary);
-            margin-top: 4px;
-        }
-
-        .form-intro {
-            color: var(--text-light);
-            margin-bottom: 20px;
-            line-height: 1.7;
-            font-size: 0.95rem;
-        }
-
-        .dictionary-rules {
-            background: rgba(0, 141, 173, 0.05);
-            padding: 16px 20px;
-            border-radius: 12px;
-            margin-bottom: 25px;
-            border-left: 3px solid var(--primary);
-        }
-
-        .rules-title {
-            font-weight: 700;
-            color: var(--dark);
-            margin-bottom: 10px;
-            font-size: 0.95rem;
-        }
-
-        .rule-item {
-            color: var(--dark);
-            margin-bottom: 6px;
-            font-size: 0.9rem;
-            line-height: 1.6;
-        }
-
-        .rule-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .form-group {
-            margin-bottom: 18px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 6px;
-            font-weight: 600;
-            color: var(--text);
-            font-size: 0.95rem;
-        }
-
-        .form-group input,
-        .form-group textarea,
-        .form-group select {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #e2e8f0;
-            border-radius: 12px;
-            font-size: 0.95rem;
-            font-family: 'DM Sans', sans-serif;
-            transition: all 0.3s ease;
-            background: var(--light);
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus,
-        .form-group select:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 4px rgba(0, 141, 173, 0.1);
-            background: white;
-        }
-
-        .form-group textarea {
-            height: 85px;
-            resize: vertical;
-        }
-
-        .file-upload-wrapper {
-            position: relative;
-        }
-
-        .file-upload-input {
-            display: none;
-        }
-
-        .file-upload-label {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            padding: 14px;
-            border: 2px dashed var(--primary);
-            border-radius: 12px;
-            background: var(--light);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 0.95rem;
-            font-weight: 400 !important;
-            color: #9ca3af !important;
-            margin-bottom: 0 !important;
-        }
-
-        .file-upload-label:hover {
-            background: rgba(0, 141, 173, 0.05);
-            border-color: #006b87;
-        }
-
-        .file-upload-label i {
-            font-size: 1.2rem;
-            color: var(--primary);
-        }
-
-        .file-helper {
-            font-size: 0.85rem;
-            color: var(--text-light);
-            margin-top: 6px;
-            text-align: center;
-        }
-
-        .file-preview {
-            margin-top: 12px;
-            padding: 12px;
-            background: rgba(0, 141, 173, 0.05);
-            border-radius: 8px;
-            display: none;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .file-preview.show {
-            display: flex;
-        }
-
-        .file-preview-info {
-            flex: 1;
-            font-size: 0.9rem;
-            color: var(--text);
-        }
-
-        .file-remove-btn {
-            padding: 6px 12px;
-            background: #ef4444;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            transition: background 0.3s;
-        }
-
-        .file-remove-btn:hover {
-            background: #dc2626;
-        }
-
-        .submit-btn {
-            width: 100%;
-            padding: 14px;
-            background: linear-gradient(135deg, var(--primary), #006b87);
-            color: white;
-            border: none;
-            border-radius: 50px;
-            font-size: 1.05rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 8px 20px rgba(0, 141, 173, 0.3);
-        }
-
-        .submit-btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 30px rgba(0, 141, 173, 0.4);
-        }
-
-        .submit-btn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .status-msg {
-            margin-top: 20px;
-            text-align: center;
-            font-weight: 600;
-            padding: 14px;
-            border-radius: 12px;
-            display: none;
-        }
-
-        .status-msg.success {
-            background: #d4edda;
-            color: #155724;
-            display: block;
-        }
-
-        .status-msg.error {
-            background: #f8d7da;
-            color: #721c24;
-            display: block;
-        }
-
-        /* --- FORM TYPE SWITCHER --- */
-        .form-type-switcher {
-            text-align: center;
-            margin-top: 20px;
-            padding-top: 20px;
-            border-top: 2px solid rgba(0, 141, 173, 0.1);
-        }
-
-        .switcher-title {
-            color: var(--text-light);
-            margin-bottom: 12px;
-            font-size: 0.9rem;
-        }
-
-        .type-buttons {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .type-btn {
-            padding: 10px 20px;
-            background: white;
-            border: 2px solid var(--primary);
-            color: var(--primary);
-            border-radius: 50px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 0.9rem;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .type-btn:hover {
-            background: var(--primary);
-            color: white;
-            transform: translateY(-2px);
-        }
-
-        /* --- FOOTER (HIDDEN BY DEFAULT) --- */
-        footer {
-            background: var(--dark);
-            color: #a0aec0;
-            padding: 20px 30px;
-            text-align: center;
-            
-        }
-
-        .footer-links {
-            margin-bottom: 15px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .footer-links a, 
-        .footer-links .static-text {
-            color: white;
-            text-decoration: none;
-            transition: color 0.3s;
-            font-size: 0.95rem;
-        }
-
-        .footer-links .static-text {
-            cursor: text; /* Чтобы было понятно, что это текст, а не ссылка */
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .footer-links a:hover {
-            color: var(--accent);
-        }
-
-        .footer-copyright {
-            font-size: 0.85rem;
-            color: #6b7280;
-            margin-top: 10px;
-        }
-
-        /* --- RESPONSIVE --- */
-        @media (max-width: 768px) {
-            .main-container {
-                padding: 0 20px 40px;
-            }
-            .header-actions {
-                flex-direction: column;
-                gap: 12px;
-            }
-            .nav-container {
-                padding: 12px 15px;
-            }
-            .lang-btn {
-                padding: 6px 10px;
-            }
-            .type-buttons {
-                flex-direction: column;
-            }
-            .type-btn {
-                width: 100%;
-                justify-content: center;
-            }
-        }
-
-        .fade-transition {
-            animation: fadeIn 0.4s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-    </style>
+</style>
+<script>
+// Язык выбирается до показа страницы, чтобы русский текст не мелькал. Порядок: ?lang=, прошлый выбор, язык браузера.
+(function(){var L=['kk','ru','en','ja'],q=new URLSearchParams(location.search).get('lang'),s=null,n=(navigator.language||'').toLowerCase();try{s=localStorage.getItem('qazrikai_lang')}catch(e){}
+var l=L.indexOf(q)>-1?q:L.indexOf(s)>-1?s:/^(kk|kz)/.test(n)?'kk':/^ru/.test(n)?'ru':/^ja/.test(n)?'ja':'en',h=document.documentElement;
+window.QR_LANG=l;if(l!=='ru'){h.style.visibility='hidden';setTimeout(function(){h.style.visibility=''},2000)}})();
+</script>
 </head>
 <body>
-
-    <header>
-        <div class="nav-container">
-            <a href="index.html" class="logo">
-                <img src="logo.png" alt="QazRikai">
-            </a>
-            <div class="header-actions">
-                <div class="lang-switcher">
-                    <button class="lang-btn active" data-lang="kk">KZ</button>
-                    <button class="lang-btn" data-lang="ru">RU</button>
-                    <button class="lang-btn" data-lang="en">EN</button>
-                    <button class="lang-btn" data-lang="ja">JP</button>
-                </div>
-                <a href="index.html" class="btn-home" id="btnHome">О проекте</a>
-            </div>
-        </div>
-    </header>
-
-    <div class="main-container">
-        <div class="form-container">
-            <div id="formContent">
-                </div>
-
-            <div class="form-type-switcher" id="formSwitcher">
-                <p class="switcher-title" id="switcherTitle">Немесе басқа түрді таңдаңыз / Или выберите другой тип обращения:</p>
-                <div class="type-buttons">
-                    <button class="type-btn" data-type="bug">
-                        <i class="fas fa-bug"></i>
-                        <span id="btnBug">🐛 Ақаулық туралы хабарлау / Сообщить о баге</span>
-                    </button>
-                    <button class="type-btn" data-type="feedback">
-                        <i class="fas fa-comment"></i>
-                        <span id="btnFeedback">💬 Пікір жазу / Написать отзыв</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <footer>
-        <div class="footer-links">
-            <span class="static-text"><i class="fas fa-envelope"></i> support@qazrikai.com</span>
-            
-            <a href="https://www.buymeacoffee.com/qazrikai" target="_blank"><i class="fas fa-coffee"></i> Donate</a>
-            <a href="https://github.com/QazRikai" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-            <a href="/privacy"><i class="fas fa-lock"></i> <span id="footerPrivacy">Конфиденциальность</span></a>
-        </div>
-        <p class="footer-copyright">&copy; 2026 QazRikai</p>
-    </footer>
-
-    <script>
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbynUXqWxMo8Y39Iq3ijsKd99QjWy6aZh2VpN7HyK7NPzPPT8mzZFHlAQhygrQv4NqCN/exec';
-
-        // === LANGUAGE LOGIC ===
-        let currentLang = 'en';
-
-        function detectLanguage() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const urlLang = urlParams.get('lang');
-            
-            if (urlLang && ['kk', 'ru', 'en', 'ja'].includes(urlLang)) {
-                return urlLang;
-            }
-            
-            const savedLang = localStorage.getItem('qazrikai_lang');
-            if (savedLang && ['kk', 'ru', 'en', 'ja'].includes(savedLang)) {
-                return savedLang;
-            }
-            
-            const browserLang = navigator.language.toLowerCase();
-            if (browserLang.startsWith('kk') || browserLang.startsWith('kz')) return 'kk';
-            if (browserLang.startsWith('ru')) return 'ru';
-            if (browserLang.startsWith('ja')) return 'ja';
-            if (browserLang.startsWith('en')) return 'en';
-            
-            return 'en';
-        }
-
-        currentLang = detectLanguage();
-
-        const translations = {
-            'kk': {
-                privacy: 'Құпиялық саясаты',
-                btnHome: 'Жоба туралы',
-                switcherTitle: 'Немесе басқа түрді таңдаңыз:',
-                btnBug: '🐛 Ақаулық туралы хабарлау',
-                btnFeedback: '💬 Пікір жазу',
-                btnNewWord: '📝 Жаңа сөз ұсыну',
-                formTitleNewWord: 'Жаңа сөз ұсыну',
-                formIntroNewWord: 'Сөздікте жоқ сөзді таптыңыз ба? Немесе аудармада қате байқадыңыз ба? Сіздің ұсынысыңызды қуана қабылдаймыз!',
-                rulesTitle: 'Сөздік ережелері:',
-                rule1: '• Әр сөз табы үшін 5-тен артық негізгі мағына жоқ',
-                rule2: '• Тек негізгі мағына — ауыспалы немесе ескірген мағыналарсыз',
-                rule3: '• Аударма барынша ықшам',
-                labelWord: 'Қазақ сөзі',
-                placeholderWord: 'Мысалы: Сәлем',
-                labelTranslation: 'Аударма (RU/EN/JP)',
-                placeholderTranslation: 'Мысалы: Привет / Hello / こんにちは',
-                labelComment: 'Пікір (міндетті емес)',
-                placeholderComment: 'Қосымша ақпарат, қолдану мысалы...',
-                labelEmail: 'Email (міндетті емес)',
-                placeholderEmail: 'name@example.com',
-                btnSubmit: 'Жіберу 🚀',
-                btnSubmitting: 'Жіберілуде...',
-                successMessage: '✅ Рахмет! Біз сіздің хабарламаңызды алдық.',
-                errorMessage: '⚠️ Қате. Кейінірек қайталап көріңіз.',
-                formTitleBug: 'Ақаулық туралы хабарлау',
-                formIntroBug: 'Техникалық мәселелерді сипаттаңыз.',
-                labelBugDescription: 'Мәселе сипаттамасы',
-                placeholderBugDescription: 'Не болды?',
-                labelBrowser: 'Браузер және нұсқасы',
-                placeholderBrowser: 'Мысалы: Chrome 120, Firefox 121',
-                labelScreenshot: 'Скриншот қосу (міндетті емес)',
-                screenshotHelper: 'PNG, JPG немесе WEBP, 5 МБ дейін',
-                screenshotButtonText: 'Файл таңдау',
-                formTitleFeedback: 'Пікір жазу',
-                formIntroFeedback: 'Сіздің ойларыңызды бөлісіңіз!',
-                labelFeedback: 'Сіздің хабарламаңыз',
-                placeholderFeedback: 'Сіздің пікіріңіз, ұсыныстарыңыз немесе алғыс сөздеріңіз...',
-            },
-            'ru': {
-                privacy: 'Конфиденциальность',
-                btnHome: 'О проекте',
-                switcherTitle: 'Или выберите другой тип обращения:',
-                btnBug: '🐛 Сообщить о баге',
-                btnFeedback: '💬 Написать отзыв',
-                btnNewWord: '📝 Предложить слово',
-                formTitleNewWord: 'Предложить новое слово',
-                formIntroNewWord: 'Нашли слово, которого нет в словаре? Или заметили ошибку в переводе? Будем рады вашему предложению!',
-                rulesTitle: 'Правила словаря:',
-                rule1: '• Не больше 5 основных значений для каждой части речи',
-                rule2: '• Только базовый смысл — без переносных или архаичных значений',
-                rule3: '• Перевод максимально компактный',
-                labelWord: 'Казахское слово',
-                placeholderWord: 'Например: Сәлем',
-                labelTranslation: 'Перевод (RU/EN/JP)',
-                placeholderTranslation: 'Например: Привет / Hello / こんにちは',
-                labelComment: 'Комментарий (необязательно)',
-                placeholderComment: 'Дополнительная информация, пример использования...',
-                labelEmail: 'Email (необязательно)',
-                placeholderEmail: 'name@example.com',
-                btnSubmit: 'Отправить 🚀',
-                btnSubmitting: 'Отправка...',
-                successMessage: '✅ Спасибо! Мы получили ваше сообщение.',
-                errorMessage: '⚠️ Ошибка при отправке. Попробуйте позже.',
-                formTitleBug: 'Сообщить о технической проблеме',
-                formIntroBug: 'Опишите техническую проблему, с которой вы столкнулись.',
-                labelBugDescription: 'Описание проблемы',
-                placeholderBugDescription: 'Что произошло?',
-                labelBrowser: 'Браузер и версия',
-                placeholderBrowser: 'Например: Chrome 120, Firefox 121',
-                labelScreenshot: 'Прикрепить скриншот (необязательно)',
-                screenshotHelper: 'PNG, JPG или WEBP, до 5 МБ',
-                screenshotButtonText: 'Выбрать файл',
-                formTitleFeedback: 'Написать отзыв',
-                formIntroFeedback: 'Поделитесь своими мыслями о проекте!',
-                labelFeedback: 'Ваше сообщение',
-                placeholderFeedback: 'Ваш отзыв, предложения или слова благодарности...',
-            },
-            'en': {
-                privacy: 'Privacy',
-                btnHome: 'About Project',
-                switcherTitle: 'Or choose another type:',
-                btnBug: '🐛 Report a Bug',
-                btnFeedback: '💬 Write Feedback',
-                btnNewWord: '📝 Suggest a Word',
-                formTitleNewWord: 'Suggest a New Word',
-                formIntroNewWord: 'Found a word that\'s missing? Spotted a translation error? We\'d love your suggestion!',
-                rulesTitle: 'Dictionary rules:',
-                rule1: '• No more than 5 core meanings per part of speech',
-                rule2: '• Only basic meanings — no figurative or archaic ones',
-                rule3: '• Translations as compact as possible',
-                labelWord: 'Kazakh Word',
-                placeholderWord: 'Example: Сәлем',
-                labelTranslation: 'Translation (RU/EN/JP)',
-                placeholderTranslation: 'Example: Привет / Hello / こんにちは',
-                labelComment: 'Comment (optional)',
-                placeholderComment: 'Additional info, usage example...',
-                labelEmail: 'Email (optional)',
-                placeholderEmail: 'name@example.com',
-                btnSubmit: 'Submit 🚀',
-                btnSubmitting: 'Sending...',
-                successMessage: '✅ Thank you! We received your message.',
-                errorMessage: '⚠️ Error sending. Please try again later.',
-                formTitleBug: 'Report a Bug',
-                formIntroBug: 'Describe the technical issue you encountered.',
-                labelBugDescription: 'Problem Description',
-                placeholderBugDescription: 'What happened?',
-                labelBrowser: 'Browser and Version',
-                placeholderBrowser: 'Example: Chrome 120, Firefox 121',
-                labelScreenshot: 'Attach Screenshot (optional)',
-                screenshotHelper: 'PNG, JPG or WEBP, up to 5 MB',
-                screenshotButtonText: 'Choose file',
-                formTitleFeedback: 'Write Feedback',
-                formIntroFeedback: 'Share your thoughts about the project!',
-                labelFeedback: 'Your Message',
-                placeholderFeedback: 'Your feedback, suggestions, or words of appreciation...',
-            },
-            'ja': {
-                privacy: 'プライバシー',
-                btnHome: 'プロジェクトについて',
-                switcherTitle: 'または別のタイプを選択:',
-                btnBug: '🐛 バグを報告',
-                btnFeedback: '💬 フィードバックを書く',
-                btnNewWord: '📝 単語を提案',
-                formTitleNewWord: '新しい単語を提案',
-                formIntroNewWord: '辞書にない単語を見つけましたか？翻訳の誤りに気づきましたか？ご提案をお待ちしています！',
-                rulesTitle: '辞書のルール:',
-                rule1: '• 品詞ごとに5つまでの基本的な意味',
-                rule2: '• 基本的な意味のみ — 比喩的または古語的な意味は含まない',
-                rule3: '• 翻訳はできるだけコンパクトに',
-                labelWord: 'カザフ語の単語',
-                placeholderWord: '例: Сәлем',
-                labelTranslation: '翻訳 (RU/EN/JP)',
-                placeholderTranslation: '例: Привет / Hello / こんにちは',
-                labelComment: 'コメント（任意）',
-                placeholderComment: '追加情報、使用例...',
-                labelEmail: 'メール（任意）',
-                placeholderEmail: 'name@example.com',
-                btnSubmit: '送信 🚀',
-                btnSubmitting: '送信中...',
-                successMessage: '✅ ありがとうございます！メッセージを受け取りました。',
-                errorMessage: '⚠️ 送信エラー。後でもう一度お試しください。',
-                formTitleBug: 'バグを報告',
-                formIntroBug: '発生した技術的な問題を説明してください。',
-                labelBugDescription: '問題の説明',
-                placeholderBugDescription: '何が起こりましたか？',
-                labelBrowser: 'ブラウザとバージョン',
-                placeholderBrowser: '例: Chrome 120, Firefox 121',
-                labelScreenshot: 'スクリーンショットを添付（任意）',
-                screenshotHelper: 'PNG、JPGまたはWEBP、最大5 MB',
-                screenshotButtonText: 'ファイルを選択',
-                formTitleFeedback: 'フィードバックを書く',
-                formIntroFeedback: 'プロジェクトについてのご意見をお聞かせください！',
-                labelFeedback: 'メッセージ',
-                placeholderFeedback: 'フィードバック、提案、感謝の言葉...',
-            }
-        };
-
-        function updateLanguage(lang) {
-            currentLang = lang;
-            localStorage.setItem('qazrikai_lang', lang);
-            document.getElementById('footerPrivacy').textContent = translations[lang].privacy;
-            const t = translations[lang];
-            
-            document.getElementById('btnHome').textContent = t.btnHome;
-            renderForm(currentFormType);
-        }
-
-        document.querySelectorAll('.lang-btn').forEach(btn => {
-            btn.addEventListener('click', function() {
-                const lang = this.dataset.lang;
-                document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-                this.classList.add('active');
-                updateLanguage(lang);
-            });
-        });
-
-        document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
-        document.querySelector(`[data-lang="${currentLang}"]`)?.classList.add('active');
-
-        // === FORM RENDERING ===
-        let currentFormType = 'new_word';
-
-        function renderForm(type) {
-            currentFormType = type;
-            const t = translations[currentLang];
-            const formContent = document.getElementById('formContent');
-            
-            let html = '';
-            
-            if (type === 'new_word') {
-                html = `
-                    <h2 class="form-title">${t.formTitleNewWord}</h2>
-                    <p class="form-intro">${t.formIntroNewWord}</p>
-                    <div class="dictionary-rules">
-                        <div class="rules-title">${t.rulesTitle}</div>
-                        <div class="rule-item">${t.rule1}</div>
-                        <div class="rule-item">${t.rule2}</div>
-                        <div class="rule-item">${t.rule3}</div>
-                    </div>
-                    <form id="mainForm">
-                        <input type="hidden" name="type" value="new_word">
-                        <input type="hidden" name="lang" value="${currentLang}">
-                        <div class="form-group"><label>${t.labelWord}</label><input type="text" name="content_main" placeholder="${t.placeholderWord}" required></div>
-                        <div class="form-group"><label>${t.labelTranslation}</label><input type="text" name="content_sub" placeholder="${t.placeholderTranslation}"></div>
-                        <div class="form-group"><label>${t.labelComment}</label><textarea name="extra" placeholder="${t.placeholderComment}"></textarea></div>
-                        <div class="form-group"><label>${t.labelEmail}</label><input type="email" name="email" placeholder="${t.placeholderEmail}"></div>
-                        <button type="submit" class="submit-btn">${t.btnSubmit}</button>
-                        <div id="statusMessage" class="status-msg"></div>
-                    </form>`;
-            } else if (type === 'bug') {
-                html = `
-                    <h2 class="form-title">${t.formTitleBug}</h2>
-                    <p class="form-intro">${t.formIntroBug}</p>
-                    <form id="mainForm">
-                        <input type="hidden" name="type" value="bug">
-                        <input type="hidden" name="lang" value="${currentLang}">
-                        <div class="form-group"><label>${t.labelBugDescription}</label><textarea name="content_main" placeholder="${t.placeholderBugDescription}" required></textarea></div>
-                        <div class="form-group"><label>${t.labelBrowser}</label><input type="text" name="content_sub" placeholder="${t.placeholderBrowser}"></div>
-                        <div class="form-group"><label>${t.labelScreenshot}</label><div class="file-upload-wrapper"><input type="file" id="screenshotInput" class="file-upload-input" accept="image/png,image/jpeg,image/jpg,image/webp"><label for="screenshotInput" class="file-upload-label"><i class="fas fa-cloud-upload-alt"></i><span id="uploadText">${t.screenshotButtonText}</span></label><div class="file-helper">${t.screenshotHelper}</div><div class="file-preview" id="filePreview"><i class="fas fa-image" style="color: var(--primary);"></i><span class="file-preview-info" id="fileName"></span><button type="button" class="file-remove-btn" id="removeFile">✕</button></div></div></div>
-                        <div class="form-group"><label>${t.labelEmail}</label><input type="email" name="email" placeholder="${t.placeholderEmail}"></div>
-                        <button type="submit" class="submit-btn">${t.btnSubmit}</button>
-                        <div id="statusMessage" class="status-msg"></div>
-                    </form>`;
-            } else if (type === 'feedback') {
-                html = `
-                    <h2 class="form-title">${t.formTitleFeedback}</h2>
-                    <p class="form-intro">${t.formIntroFeedback}</p>
-                    <form id="mainForm">
-                        <input type="hidden" name="type" value="feedback">
-                        <input type="hidden" name="lang" value="${currentLang}">
-                        <div class="form-group"><label>${t.labelFeedback}</label><textarea name="content_main" placeholder="${t.placeholderFeedback}" required style="height: 150px;"></textarea></div>
-                        <div class="form-group"><label>${t.labelEmail}</label><input type="email" name="email" placeholder="${t.placeholderEmail}"></div>
-                        <button type="submit" class="submit-btn">${t.btnSubmit}</button>
-                        <div id="statusMessage" class="status-msg"></div>
-                    </form>`;
-            }
-
-            formContent.innerHTML = html;
-            formContent.classList.add('fade-transition');
-
-            const switcher = document.getElementById('formSwitcher');
-            const switcherTitle = document.getElementById('switcherTitle');
-            const typeButtons = document.querySelector('.type-buttons');
-            
-            switcherTitle.textContent = t.switcherTitle;
-            
-            let buttonsHTML = '';
-            if (type === 'new_word') {
-                buttonsHTML = `<button class="type-btn" data-type="bug">${t.btnBug}</button><button class="type-btn" data-type="feedback">${t.btnFeedback}</button>`;
-            } else if (type === 'bug') {
-                buttonsHTML = `<button class="type-btn" data-type="new_word">${t.btnNewWord}</button><button class="type-btn" data-type="feedback">${t.btnFeedback}</button>`;
-            } else if (type === 'feedback') {
-                buttonsHTML = `<button class="type-btn" data-type="new_word">${t.btnNewWord}</button><button class="type-btn" data-type="bug">${t.btnBug}</button>`;
-            }
-            
-            typeButtons.innerHTML = buttonsHTML;
-            switcher.style.display = 'block';
-            
-            document.querySelectorAll('.type-btn').forEach(btn => {
-                btn.addEventListener('click', function() {
-                    const newType = this.dataset.type;
-                    renderForm(newType);
-                    document.querySelector('.form-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
-                });
-            });
-            
-            setTimeout(() => attachFormHandler(), 100);
-        }
-
-        // === FORM HANDLER ===
-        function attachFormHandler() {
-            const form = document.getElementById('mainForm');
-            const statusMsg = document.getElementById('statusMessage');
-            
-            if (!form) return;
-            
-            const screenshotInput = document.getElementById('screenshotInput');
-            let screenshotData = null;
-            
-            if (screenshotInput) {
-                const filePreview = document.getElementById('filePreview');
-                const fileName = document.getElementById('fileName');
-                const removeBtn = document.getElementById('removeFile');
-                
-                screenshotInput.addEventListener('change', function(e) {
-                    const file = e.target.files[0];
-                    if (!file) return;
-                    if (file.size > 5 * 1024 * 1024) {
-                        alert('File too large. Maximum size is 5 MB.');
-                        this.value = '';
-                        return;
-                    }
-                    fileName.textContent = file.name + ' (' + (file.size / 1024).toFixed(0) + ' KB)';
-                    filePreview.classList.add('show');
-                    const reader = new FileReader();
-                    reader.onload = function(event) {
-                        screenshotData = {
-                            name: file.name,
-                            mimeType: file.type,
-                            data: event.target.result.split(',')[1]
-                        };
-                    };
-                    reader.readAsDataURL(file);
-                });
-                if (removeBtn) {
-                    removeBtn.addEventListener('click', function() {
-                        screenshotInput.value = '';
-                        screenshotData = null;
-                        filePreview.classList.remove('show');
-                    });
-                }
-            }
-            
-            form.addEventListener('submit', function(e) {
-                e.preventDefault();
-                const t = translations[currentLang];
-                const btn = form.querySelector('.submit-btn');
-                const originalText = btn.textContent;
-                btn.textContent = t.btnSubmitting;
-                btn.disabled = true;
-                
-                const formData = new FormData(form);
-                const data = {};
-                formData.forEach((value, key) => data[key] = value);
-                if (screenshotData) data.screenshot = screenshotData;
-                
-                fetch(SCRIPT_URL, {
-                    method: 'POST',
-                    body: JSON.stringify(data),
-                    headers: { "Content-Type": "text/plain;charset=utf-8" }
-                })
-                .then(response => response.json())
-                .then(result => {
-                    if (result.result === 'success') {
-                        statusMsg.textContent = t.successMessage;
-                        statusMsg.className = 'status-msg success';
-                        form.reset();
-                        screenshotData = null;
-                        if (document.getElementById('filePreview')) document.getElementById('filePreview').classList.remove('show');
-                    } else {
-                        throw new Error(result.error);
-                    }
-                })
-                .catch(error => {
-                    console.error('Error:', error);
-                    statusMsg.textContent = t.errorMessage;
-                    statusMsg.className = 'status-msg error';
-                })
-                .finally(() => {
-                    btn.textContent = originalText;
-                    btn.disabled = false;
-                });
-            });
-        }
-
-        // Init
-        updateLanguage(currentLang);
-        renderForm('new_word');
-
-    </script>
+<div style="font-family: Onest, sans-serif; color: #0B2A3C; background: #2FBFE3; overflow: hidden">
+<header style="background: #ffffff; position: relative; z-index: 3">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap">
+<a href="/" style="display: block"><img src="assets/logo.svg" alt="QazRikai" class="logo" style="height: 44px; width: auto; display: block"></a>
+<div style="display: flex; align-items: center; gap: 24px">
+<a class="nav" href="/news" style="text-decoration: none; font-weight: 500" data-t="c.news">Что нового?</a>
+<a class="nav" href="/qa" style="text-decoration: none; font-weight: 500" data-t="c.qa">Вопросы и ответы</a>
+<a class="nav" href="/suggest" style="text-decoration: none; font-weight: 500" data-t="c.nav2">Предложить слово</a>
+<div class="lang" style="display: flex; gap: 4px; background: #EAF6FA; padding: 4px; border-radius: 40px">
+<button type="button" data-lang="kk">KZ</button><button type="button" data-lang="ru" class="cur">RU</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="ja">JP</button>
+</div>
+</div>
+</div>
+</header>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+<g id="camel"><path d="M-104 -128 C-122 -116 -124 -92 -118 -74" stroke="#B97F3F" stroke-width="7" fill="none" stroke-linecap="round"></path><path d="M-118 -78 l-3 16" stroke="#7A4E24" stroke-width="10" stroke-linecap="round"></path>
+<path d="M-62 -84 L-54 -8 M58 -84 L50 -8" stroke="#B97F3F" stroke-width="17" stroke-linecap="round" fill="none"></path><path d="M-64 -7 h22 v7 h-22Z M40 -7 h22 v7 h-22Z" fill="#7A4E24"></path>
+<path d="M88 -112 C122 -112 126 -150 122 -190" stroke="#D9A05B" stroke-width="34" fill="none" stroke-linecap="round"></path><path d="M70 -92 C104 -84 132 -100 138 -132" stroke="#8A5A2B" stroke-width="12" fill="none" stroke-linecap="round"></path>
+<path d="M-108 -112 C-108 -140 -92 -148 -82 -152 C-78 -186 -62 -204 -48 -204 C-34 -204 -22 -184 -16 -156 C-8 -150 4 -150 12 -156 C18 -184 30 -202 44 -202 C58 -202 72 -184 78 -150 C98 -142 104 -124 100 -106 C94 -76 66 -68 40 -68 H-60 C-92 -68 -108 -84 -108 -112Z" fill="#D9A05B"></path>
+<path d="M-69 -184 C-64 -198 -56 -206 -48 -206 C-38 -206 -30 -196 -25 -182 L-34 -188 L-41 -180 L-49 -188 L-58 -180Z M23 -182 C28 -196 36 -204 44 -204 C54 -204 62 -194 67 -180 L58 -186 L51 -178 L43 -186 L34 -178Z" fill="#7A4E24"></path>
+<path d="M-88 -92 L-92 -8 M80 -92 L84 -8" stroke="#D9A05B" stroke-width="18" stroke-linecap="round" fill="none"></path><path d="M-104 -7 h24 v7 h-24Z M72 -7 h24 v7 h-24Z" fill="#7A4E24"></path><circle cx="-90" cy="-48" r="10" fill="#D9A05B"></circle><circle cx="82" cy="-48" r="10" fill="#D9A05B"></circle>
+<path d="M-30 -160 C-14 -150 12 -150 26 -160 L34 -84 H-38Z" fill="#E1302A"></path><path d="M-37 -92 H33" stroke="#FFD21F" stroke-width="5"></path><path d="M-29 -154 C-14 -145 12 -145 25 -154" stroke="#FFD21F" stroke-width="5" fill="none"></path>
+<g transform="translate(-20 -128) rotate(-10)"><rect x="-19" y="-13" width="38" height="26" rx="3" fill="#ffffff"></rect><path d="M-18 -11 L0 4 L18 -11" stroke="#0B2A3C" stroke-width="2.500" fill="none"></path></g><g transform="translate(16 -130) rotate(9)"><rect x="-19" y="-13" width="38" height="26" rx="3" fill="#FFF6E6"></rect><path d="M-18 -11 L0 4 L18 -11" stroke="#0B2A3C" stroke-width="2.500" fill="none"></path></g>
+<path d="M-46 -120 H42 L38 -66 C37 -60 34 -57 28 -57 H-32 C-38 -57 -41 -60 -42 -66Z" fill="#1C5FA8"></path><path d="M-46 -120 H42 L40 -104 H-44Z" fill="#164C88"></path><rect x="-22" y="-98" width="40" height="28" rx="4" fill="#FFD21F"></rect><path d="M-21 -96 L-2 -81 L17 -96" stroke="#0B2A3C" stroke-width="3" fill="none" stroke-linejoin="round"></path>
+<path d="M104 -214 C102 -236 122 -246 140 -240 C152 -236 168 -230 176 -220 C184 -210 178 -196 166 -196 C156 -196 150 -192 138 -190 C120 -188 106 -196 104 -214Z" fill="#D9A05B"></path><path d="M150 -202 C160 -200 170 -202 176 -208" stroke="#7A4E24" stroke-width="3" fill="none" stroke-linecap="round"></path><path d="M171 -219 q4 0 5 4" stroke="#7A4E24" stroke-width="3" fill="none" stroke-linecap="round"></path><path d="M106 -226 C96 -234 92 -230 90 -224 C94 -216 100 -214 106 -216Z" fill="#B97F3F"></path>
+<circle cx="140" cy="-219" r="7.500" fill="#ffffff"></circle><circle cx="142.500" cy="-218" r="4" fill="#15100F"></circle><path d="M131 -226 C136 -231 146 -231 150 -224" stroke="#7A4E24" stroke-width="4.500" fill="none" stroke-linecap="round"></path>
+<path d="M104 -234 C104 -258 142 -264 150 -240 C136 -246 118 -244 104 -234Z" fill="#1C5FA8"></path><path d="M102 -232 C118 -246 142 -248 162 -236 C146 -240 122 -238 104 -228Z" fill="#0B2A3C"></path><rect x="121" y="-255" width="16" height="11" rx="2" fill="#FFD21F"></rect></g>
+<g id="letter"><rect x="-30" y="-20" width="60" height="40" rx="5" fill="#FFFCF1" stroke="#0B2A3C" stroke-width="3"></rect><path d="M-28 -17 L0 6 L28 -17" stroke="#0B2A3C" stroke-width="3" fill="none" stroke-linejoin="round"></path><path d="M0 -2 l7 8 l-7 8 l-7 -8Z" fill="#E1302A"></path></g>
+<g id="sun"><g fill="#FFD21F"><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(0.0)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(11.25)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(22.5)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(33.75)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(45.0)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(56.25)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(67.5)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(78.75)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(90.0)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(101.25)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(112.5)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(123.75)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(135.0)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(146.25)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(157.5)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(168.75)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(180.0)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(191.25)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(202.5)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(213.75)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(225.0)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(236.25)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(247.5)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(258.75)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(270.0)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(281.25)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(292.5)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(303.75)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(315.0)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(326.25)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(337.5)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(348.75)"></path></g><circle r="74" fill="#FFD21F"></circle></g>
+<g id="cloud"><path d="M-62 34 a26 26 0 0 1 6 -50 a34 34 0 0 1 62 -12 a26 26 0 0 1 44 14 a24 24 0 0 1 10 48z" fill="#ffffff"></path></g>
+<g id="tul1"><path d="M0 0 C 2 34 0 60 -2 118" stroke="#17733A" stroke-width="7" fill="none"></path><path d="M-2 112 C -44 88 -46 46 -38 26 C -22 50 -6 72 -2 112Z M-1 112 C 36 92 44 58 38 36 C 20 56 4 80 -1 112Z" fill="#17733A"></path><path d="M0 6 C -30 0 -36 -40 -27 -68 L -10 -48 L 0 -76 L 10 -48 L 27 -68 C 36 -40 30 0 0 6Z" fill="#E5322D"></path><path d="M0 6 C -16 -8 -14 -44 0 -76 C 14 -44 16 -8 0 6Z" fill="#FF5A47"></path></g>
+<g id="tul2"><path d="M0 0 C 2 34 0 60 -2 118" stroke="#17733A" stroke-width="7" fill="none"></path><path d="M-2 112 C -44 88 -46 46 -38 26 C -22 50 -6 72 -2 112Z M-1 112 C 36 92 44 58 38 36 C 20 56 4 80 -1 112Z" fill="#17733A"></path><path d="M0 6 C-40 0 -52 -30 -50 -56 C-34 -54 -22 -44 -16 -32 C-14 -50 -8 -62 0 -70 C8 -62 14 -50 16 -32 C22 -44 34 -54 50 -56 C52 -30 40 0 0 6Z" fill="#E5322D"></path><path d="M0 6 C-18 -6 -18 -32 0 -52 C18 -32 18 -6 0 6Z" fill="#FF5A47"></path><path d="M-5 -26 V-40 M5 -26 V-40 M0 -26 V-44" stroke="#FFD21F" stroke-width="4" stroke-linecap="round"></path></g>
+<g id="tul3"><path d="M0 0 C 2 34 0 60 -2 118" stroke="#17733A" stroke-width="7" fill="none"></path><path d="M-2 112 C -44 88 -46 46 -38 26 C -22 50 -6 72 -2 112Z M-1 112 C 36 92 44 58 38 36 C 20 56 4 80 -1 112Z" fill="#17733A"></path><path d="M0 6 C-20 0 -22 -34 0 -62 C22 -34 20 0 0 6Z" fill="#FF5A47"></path><path d="M0 6 C-20 0 -22 -34 0 -62 C-6 -36 -6 -12 0 6Z" fill="#E5322D"></path></g>
+<g id="girl">
+<path d="M-26 -14 V-4 H-6 V-14Z M6 -14 V-4 H26 V-14Z" fill="#A81F1B"></path>
+<path d="M27 -172 C44 -160 50 -140 40 -122" stroke="#F9BFD0" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="36" cy="-110" r="9" fill="#F2C199"></circle>
+<path d="M-24 -128 C-40 -90 -56 -50 -62 -20 Q0 0 62 -20 C56 -50 40 -90 24 -128Z" fill="#F9BFD0"></path><path d="M-52 -50 Q0 -32 52 -50 M-60 -26 Q0 -6 60 -26" stroke="#E5322D" stroke-width="5" fill="none"></path>
+<path d="M-28 -178 Q0 -188 28 -178 L25 -126 C32 -112 36 -100 38 -88 Q20 -80 5 -82 L0 -120 L-5 -82 Q-20 -80 -38 -88 C-36 -100 -32 -112 -25 -126Z" fill="#E5322D"></path><path d="M0 -180 V-120 L5 -82 Q20 -80 38 -88 M0 -120 L-5 -82 Q-20 -80 -38 -88" stroke="#FFD21F" stroke-width="4" fill="none"></path><path d="M-10.500 -183 L-9 -128 H9 L10.500 -183 Q0 -185 -12 -183Z" fill="#FFD21F"></path><g transform="translate(0 -168) rotate(0) scale(0.54)"><path d="M0 7 V-1 M0 0 C0 -11 -12 -11 -11.500 -3 C-11 1 -5.500 1 -6 -3 M0 0 C0 -11 12 -11 11.500 -3 C11 1 5.500 1 6 -3" stroke="#C81F1B" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></g><g transform="translate(0 -154) rotate(0) scale(0.54)"><path d="M0 7 V-1 M0 0 C0 -11 -12 -11 -11.500 -3 C-11 1 -5.500 1 -6 -3 M0 0 C0 -11 12 -11 11.500 -3 C11 1 5.500 1 6 -3" stroke="#C81F1B" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></g><g transform="translate(0 -140) rotate(0) scale(0.54)"><path d="M0 7 V-1 M0 0 C0 -11 -12 -11 -11.500 -3 C-11 1 -5.500 1 -6 -3 M0 0 C0 -11 12 -11 11.500 -3 C11 1 5.500 1 6 -3" stroke="#C81F1B" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></g><path d="M-25 -179.500 Q0 -187 25 -179.500" stroke="#FFD21F" stroke-width="3.500" fill="none" stroke-linecap="round"></path><path d="M0 -128 V-120 L-5 -82 Q-10 -81.500 -14 -82.500 L-9 -128Z" fill="#FFD21F"></path><path d="M-7 -115.6 l3 4.6 l-3 4.6 l-3 -4.6Z" fill="#C81F1B"></path><path d="M-8.4 -104.1 l3 4.6 l-3 4.6 l-3 -4.6Z" fill="#C81F1B"></path><path d="M-9.7 -93.1 l3 4.6 l-3 4.6 l-3 -4.6Z" fill="#C81F1B"></path><path d="M0 -128 V-120 L5 -82 Q10 -81.500 14 -82.500 L9 -128Z" fill="#FFD21F"></path><path d="M7 -115.6 l3 4.6 l-3 4.6 l-3 -4.6Z" fill="#C81F1B"></path><path d="M8.4 -104.1 l3 4.6 l-3 4.6 l-3 -4.6Z" fill="#C81F1B"></path><path d="M9.7 -93.1 l3 4.6 l-3 4.6 l-3 -4.6Z" fill="#C81F1B"></path><path d="M-25 -128 H25" stroke="#FFD21F" stroke-width="7"></path>
+<path d="M-26 -170 C-44 -170 -58 -184 -64 -206" stroke="#F9BFD0" stroke-width="20" fill="none" stroke-linecap="round"></path><g transform="translate(-68 -220) rotate(-8)"><path d="M-9 -3 C-9 -8 -5 -9.500 0 -9.500 C5 -9.500 8.500 -8 8.500 -3 C8.500 4 5.500 9.500 0 9.500 C-6 9.500 -9 4 -9 -3Z" fill="#F2C199"></path><path d="M-6.700 -5 L-11.800 -13.500 M-2.600 -7 L-4.900 -18.500 M2 -7 L2.300 -20 M6 -5.500 L9 -17" stroke="#F2C199" stroke-width="4.300" stroke-linecap="round"></path><path d="M5 3 L14.500 -4.500" stroke="#F2C199" stroke-width="4.800" stroke-linecap="round"></path></g>
+<rect x="-9" y="-196" width="18" height="20" fill="#E3AC82"></rect>
+<path d="M-32 -214 C-34 -250 34 -250 32 -214 C32 -200 28 -192 24 -188 H-24 C-28 -192 -32 -200 -32 -214Z" fill="#231A1E"></path>
+<ellipse cy="-212" rx="27" ry="28" fill="#F2C199"></ellipse><path d="M-28 -214 C-24 -236 -8 -236 0 -236 C8 -236 24 -236 28 -214 C18 -218 6 -226 0 -234 C-6 -226 -18 -218 -28 -214Z" fill="#231A1E"></path>
+<path d="M-26 -194 C-34 -180 -20 -168 -27 -150 C-31 -138 -24 -130 -24 -122 M26 -194 C34 -180 20 -168 27 -150 C31 -138 24 -130 24 -122" stroke="#231A1E" stroke-width="10" fill="none" stroke-linecap="round"></path><path d="M-25 -124 V-96" stroke="#7F94A3" stroke-width="2"></path><circle cx="-25" cy="-120" r="5.6" fill="#F4F7FA" stroke="#7F94A3" stroke-width="1.6"></circle><circle cx="-25" cy="-120" r="2.0" fill="#1C5FA8"></circle><path d="M-30 -98 V-88.0" stroke="#7F94A3" stroke-width="1.4"></path><circle cx="-30" cy="-86.0" r="2.4" fill="#F4F7FA" stroke="#7F94A3" stroke-width="1.1"></circle><path d="M-25 -98 V-86.0" stroke="#7F94A3" stroke-width="1.4"></path><circle cx="-25" cy="-84.0" r="2.4" fill="#F4F7FA" stroke="#7F94A3" stroke-width="1.1"></circle><path d="M-20 -98 V-88.0" stroke="#7F94A3" stroke-width="1.4"></path><circle cx="-20" cy="-86.0" r="2.4" fill="#F4F7FA" stroke="#7F94A3" stroke-width="1.1"></circle><circle cx="-25" cy="-104" r="7.4" fill="#F4F7FA" stroke="#7F94A3" stroke-width="1.6"></circle><circle cx="-25" cy="-104" r="2.7" fill="#1C5FA8"></circle><path d="M25 -124 V-96" stroke="#7F94A3" stroke-width="2"></path><circle cx="25" cy="-120" r="5.6" fill="#F4F7FA" stroke="#7F94A3" stroke-width="1.6"></circle><circle cx="25" cy="-120" r="2.0" fill="#1C5FA8"></circle><path d="M20 -98 V-88.0" stroke="#7F94A3" stroke-width="1.4"></path><circle cx="20" cy="-86.0" r="2.4" fill="#F4F7FA" stroke="#7F94A3" stroke-width="1.1"></circle><path d="M25 -98 V-86.0" stroke="#7F94A3" stroke-width="1.4"></path><circle cx="25" cy="-84.0" r="2.4" fill="#F4F7FA" stroke="#7F94A3" stroke-width="1.1"></circle><path d="M30 -98 V-88.0" stroke="#7F94A3" stroke-width="1.4"></path><circle cx="30" cy="-86.0" r="2.4" fill="#F4F7FA" stroke="#7F94A3" stroke-width="1.1"></circle><circle cx="25" cy="-104" r="7.4" fill="#F4F7FA" stroke="#7F94A3" stroke-width="1.6"></circle><circle cx="25" cy="-104" r="2.7" fill="#1C5FA8"></circle>
+<path d="M-32 -206 C-37 -240 -22 -253 0 -253 C22 -253 37 -240 32 -206 L28 -212 C26 -224 14 -227 0 -233 C-14 -230 -26 -224 -28 -212Z" fill="#231A1E"></path><path d="M0 -250 V-239" stroke="#6B555C" stroke-width="2" stroke-linecap="round"></path>
+<circle cx="-10" cy="-211" r="3.200" fill="#231A1E"></circle><circle cx="10" cy="-211" r="3.200" fill="#231A1E"></circle><path d="M-15 -220 q5 -4 10 -1 M5 -221 q5 -3 10 1" stroke="#231A1E" stroke-width="2.500" fill="none" stroke-linecap="round"></path><path d="M-8 -200 Q0 -191 8 -200" stroke="#B4302A" stroke-width="3" fill="none" stroke-linecap="round"></path><circle cx="-18" cy="-203" r="4.500" fill="#F09A86"></circle><circle cx="18" cy="-203" r="4.500" fill="#F09A86"></circle>
+</g>
+<g id="guestF">
+<path d="M-34 -186 C-50 -186 -54 -170 -52 -120 C-52 -104 -44 -98 -30 -98 H30 C44 -98 52 -104 52 -120 C54 -170 50 -186 34 -186Z" fill="#2E8B57"></path><path d="M-50 -132 H-38 M38 -132 H50" stroke="#1F6B41" stroke-width="7"></path><rect x="-44" y="-204" width="88" height="17" rx="8" fill="#FF8A3D"></rect>
+<path d="M-12 -92 L-20 -14 M12 -92 L22 -18" stroke="#F6CFB0" stroke-width="17" stroke-linecap="round"></path><path d="M-28 -24 H-11 M14 -26 H31" stroke="#ffffff" stroke-width="9"></path><path d="M-10 -16 C-10 -2 -14 0 -22 0 H-42 C-44 -10 -32 -14 -28 -20 H-11Z M32 -20 C33 -6 30 -4 24 -4 H4 C2 -13 12 -16 15 -22 H31Z" fill="#E5322D"></path>
+<path d="M-28 -120 H28 L33 -62 H5 L0 -88 L-5 -62 H-33Z" fill="#C9A15F"></path>
+<path d="M28 -172 C46 -162 50 -146 34 -134" stroke="#FFD21F" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><path d="M36 -132 L18 -132" stroke="#F6CFB0" stroke-width="12" stroke-linecap="round"></path>
+<path d="M-30 -182 Q0 -192 30 -182 L28 -114 H-28Z" fill="#FFD21F"></path><path d="M-29 -160 H29 M-28 -140 H28" stroke="#ffffff" stroke-width="7"></path><path d="M-22 -184 V-116 M22 -184 V-116" stroke="#1F6B41" stroke-width="7"></path>
+<path d="M-13 -186 L-6 -152 M13 -186 L6 -152" stroke="#231A1E" stroke-width="3"></path><rect x="-15" y="-154" width="30" height="20" rx="4" fill="#3B4650"></rect><rect x="-5" y="-159" width="10" height="7" rx="2" fill="#3B4650"></rect><circle cy="-144" r="7" fill="#BFE9F8" stroke="#ffffff" stroke-width="2"></circle>
+<path d="M-28 -172 C-46 -174 -58 -186 -62 -204" stroke="#FFD21F" stroke-width="20" fill="none" stroke-linecap="round"></path><path d="M-61 -203 L-65 -220" stroke="#F6CFB0" stroke-width="12" stroke-linecap="round"></path><g transform="translate(-66 -226) rotate(0)"><rect x="-10.500" y="-12" width="21" height="24" rx="8" fill="#F6CFB0"></rect><path d="M-9.500 -5.500 H5 M-10 0.500 H5 M-9.500 6.500 H5" stroke="#8A3414" stroke-opacity=".38" stroke-width="1.700" stroke-linecap="round"></path><path d="M8 6 C10 0 9 -5 5 -8" stroke="#F6CFB0" stroke-width="7" stroke-linecap="round" fill="none"></path><path d="M4.500 7 C6.500 1 5.500 -3 1.500 -6.500" stroke="#8A3414" stroke-opacity=".38" stroke-width="1.700" stroke-linecap="round" fill="none"></path></g>
+<rect x="-9" y="-202" width="18" height="18" fill="#E8B794"></rect><circle cx="-28" cy="-218" r="6" fill="#F6CFB0"></circle><circle cx="28" cy="-218" r="6" fill="#F6CFB0"></circle>
+<path d="M-27 -234 H27 V-218 C27 -200 14 -190 0 -190 C-14 -190 -27 -200 -27 -218Z" fill="#F6CFB0"></path><path d="M-28 -222 C-24 -212 -14 -212 -8 -212 Q0 -216 8 -212 C14 -212 24 -212 28 -222 C30 -198 16 -184 0 -184 C-16 -184 -30 -198 -28 -222Z" fill="#E07A2F"></path><path d="M-28 -236 V-220 H-23 V-236Z M28 -236 V-220 H23 V-236Z" fill="#E07A2F"></path>
+<path d="M-24 -230 C-22 -254 22 -254 24 -230Z" fill="#F6CFB0"></path><path d="M-8 -205 Q0 -196 8 -205Z" fill="#ffffff"></path><circle cx="-10" cy="-221" r="8" fill="#ffffff" fill-opacity=".55" stroke="#1C5FA8" stroke-width="2.500"></circle><circle cx="10" cy="-221" r="8" fill="#ffffff" fill-opacity=".55" stroke="#1C5FA8" stroke-width="2.500"></circle><path d="M-2 -221 H2" stroke="#1C5FA8" stroke-width="2.500"></path><circle cx="-10" cy="-221" r="4.200" fill="#1F9D55"></circle><circle cx="-10" cy="-221" r="1.800" fill="#15100F"></circle><circle cx="10" cy="-221" r="4.200" fill="#1F9D55"></circle><circle cx="10" cy="-221" r="1.800" fill="#15100F"></circle>
+<circle cx="-29" cy="-228" r="7" fill="#E07A2F"></circle><circle cx="-31" cy="-238" r="8" fill="#E07A2F"></circle><circle cx="-25" cy="-248" r="9" fill="#E07A2F"></circle><circle cx="-14" cy="-255" r="9.5" fill="#E07A2F"></circle><circle cx="0" cy="-258" r="10" fill="#E07A2F"></circle><circle cx="14" cy="-255" r="9.5" fill="#E07A2F"></circle><circle cx="25" cy="-248" r="9" fill="#E07A2F"></circle><circle cx="31" cy="-238" r="8" fill="#E07A2F"></circle><circle cx="29" cy="-228" r="7" fill="#E07A2F"></circle><circle cx="-19" cy="-240" r="7" fill="#E07A2F"></circle><circle cx="-7" cy="-243" r="7.5" fill="#E07A2F"></circle><circle cx="6" cy="-243" r="7.5" fill="#E07A2F"></circle><circle cx="18" cy="-240" r="7" fill="#E07A2F"></circle><circle cx="-8" cy="-250" r="9" fill="#E07A2F"></circle><circle cx="9" cy="-250" r="9" fill="#E07A2F"></circle><path d="M-27 -245 a4 4 0 1 1 5 3" stroke="#BF5F1C" stroke-width="2" fill="none" stroke-linecap="round"></path><path d="M-14 -252 a4 4 0 1 1 5 3" stroke="#BF5F1C" stroke-width="2" fill="none" stroke-linecap="round"></path><path d="M0 -254 a4 4 0 1 1 5 3" stroke="#BF5F1C" stroke-width="2" fill="none" stroke-linecap="round"></path><path d="M13 -250 a4 4 0 1 1 5 3" stroke="#BF5F1C" stroke-width="2" fill="none" stroke-linecap="round"></path><path d="M23 -240 a4 4 0 1 1 5 3" stroke="#BF5F1C" stroke-width="2" fill="none" stroke-linecap="round"></path><path d="M-17 -241 a4 4 0 1 1 5 3" stroke="#BF5F1C" stroke-width="2" fill="none" stroke-linecap="round"></path><path d="M-3 -244 a4 4 0 1 1 5 3" stroke="#BF5F1C" stroke-width="2" fill="none" stroke-linecap="round"></path><path d="M10 -241 a4 4 0 1 1 5 3" stroke="#BF5F1C" stroke-width="2" fill="none" stroke-linecap="round"></path><path d="M-18 -232 q6 -3 12 -1 M6 -233 q6 -2 12 1" stroke="#BF5F1C" stroke-width="2.600" fill="none" stroke-linecap="round"></path>
+</g><g id="guestruF">
+<path d="M-34 -186 C-50 -186 -54 -170 -52 -120 C-52 -104 -44 -98 -30 -98 H30 C44 -98 52 -104 52 -120 C54 -170 50 -186 34 -186Z" fill="#E8663C"></path><path d="M-50 -132 H-38 M38 -132 H50" stroke="#B8431F" stroke-width="7"></path><rect x="-44" y="-204" width="88" height="17" rx="8" fill="#7C5CC4"></rect>
+<path d="M-12 -92 L-20 -14 M12 -92 L22 -18" stroke="#F8D3B6" stroke-width="17" stroke-linecap="round"></path><path d="M-28 -24 H-11 M14 -26 H31" stroke="#ffffff" stroke-width="9"></path><path d="M-10 -16 C-10 -2 -14 0 -22 0 H-42 C-44 -10 -32 -14 -28 -20 H-11Z M32 -20 C33 -6 30 -4 24 -4 H4 C2 -13 12 -16 15 -22 H31Z" fill="#8A3414"></path>
+<path d="M-28 -120 H28 L33 -62 H5 L0 -88 L-5 -62 H-33Z" fill="#3E6FA8"></path>
+<path d="M28 -172 C46 -162 50 -146 34 -134" stroke="#19B5A5" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><path d="M36 -132 L18 -132" stroke="#F8D3B6" stroke-width="12" stroke-linecap="round"></path>
+<path d="M-30 -182 Q0 -192 30 -182 L28 -114 H-28Z" fill="#19B5A5"></path><path d="M-29 -160 H29 M-28 -140 H28" stroke="#ffffff" stroke-width="7"></path><path d="M-22 -184 V-116 M22 -184 V-116" stroke="#B8431F" stroke-width="7"></path>
+<path d="M-13 -186 L-6 -152 M13 -186 L6 -152" stroke="#231A1E" stroke-width="3"></path><rect x="-15" y="-154" width="30" height="20" rx="4" fill="#3B4650"></rect><rect x="-5" y="-159" width="10" height="7" rx="2" fill="#3B4650"></rect><circle cy="-144" r="7" fill="#BFE9F8" stroke="#ffffff" stroke-width="2"></circle>
+<path d="M-28 -172 C-46 -174 -58 -186 -62 -204" stroke="#19B5A5" stroke-width="20" fill="none" stroke-linecap="round"></path><path d="M-61 -203 L-65 -220" stroke="#F8D3B6" stroke-width="12" stroke-linecap="round"></path><g transform="translate(-66 -226) rotate(0)"><rect x="-10.500" y="-12" width="21" height="24" rx="8" fill="#F8D3B6"></rect><path d="M-9.500 -5.500 H5 M-10 0.500 H5 M-9.500 6.500 H5" stroke="#8A3414" stroke-opacity=".38" stroke-width="1.700" stroke-linecap="round"></path><path d="M8 6 C10 0 9 -5 5 -8" stroke="#F8D3B6" stroke-width="7" stroke-linecap="round" fill="none"></path><path d="M4.500 7 C6.500 1 5.500 -3 1.500 -6.500" stroke="#8A3414" stroke-opacity=".38" stroke-width="1.700" stroke-linecap="round" fill="none"></path></g>
+<rect x="-9" y="-202" width="18" height="18" fill="#E8B794"></rect><circle cx="-28" cy="-218" r="6" fill="#F8D3B6"></circle><circle cx="28" cy="-218" r="6" fill="#F8D3B6"></circle>
+<path d="M-25 -236 C-42 -228 -28 -214 -36 -204 C-45 -194 -27 -186 -35 -174 C-42 -164 -28 -158 -33 -148" stroke="#F2B84B" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-30 -226 C-38 -218 -29 -210 -36 -200 C-42 -192 -30 -184 -36 -172 C-40 -164 -31 -158 -34 -150" stroke="#D9982B" stroke-width="2.200" fill="none" stroke-linecap="round"></path><path d="M25 -236 C42 -228 28 -214 36 -204 C45 -194 27 -186 35 -174 C42 -164 28 -158 33 -148" stroke="#F2B84B" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 -226 C38 -218 29 -210 36 -200 C42 -192 30 -184 36 -172 C40 -164 31 -158 34 -150" stroke="#D9982B" stroke-width="2.200" fill="none" stroke-linecap="round"></path><path d="M-27 -226 C-27 -258 27 -258 27 -226 V-218 C27 -200 14 -190 0 -190 C-14 -190 -27 -200 -27 -218Z" fill="#F8D3B6"></path><circle cx="-10" cy="-218" r="5" fill="#ffffff"></circle><circle cx="-10" cy="-218" r="3.900" fill="#2B7FD6"></circle><circle cx="-10" cy="-218" r="1.700" fill="#15100F"></circle><circle cx="10" cy="-218" r="5" fill="#ffffff"></circle><circle cx="10" cy="-218" r="3.900" fill="#2B7FD6"></circle><circle cx="10" cy="-218" r="1.700" fill="#15100F"></circle><path d="M-16 -227.500 q5 -4 11 -1 M5 -228.500 q6 -3 11 1" stroke="#B9822B" stroke-width="2.500" fill="none" stroke-linecap="round"></path><path d="M-9 -206 Q0 -196 9 -206Z" fill="#ffffff" stroke="#B4302A" stroke-width="2.500" stroke-linejoin="round"></path><circle cx="-18" cy="-209" r="4.500" fill="#F09A86"></circle><circle cx="18" cy="-209" r="4.500" fill="#F09A86"></circle><path d="M-31 -210 C-38 -236 -28 -262 2 -262 C30 -262 39 -236 31 -210 C28 -222 20 -232 -7 -245 C-12 -234 -24 -226 -31 -210Z" fill="#F2B84B"></path><path d="M-7 -245 C-5 -252 0 -256 6 -258" stroke="#D9982B" stroke-width="2.200" fill="none" stroke-linecap="round"></path>
+</g><g id="guestjpF">
+<path d="M-34 -186 C-50 -186 -54 -170 -52 -120 C-52 -104 -44 -98 -30 -98 H30 C44 -98 52 -104 52 -120 C54 -170 50 -186 34 -186Z" fill="#2F5FA8"></path><path d="M-50 -132 H-38 M38 -132 H50" stroke="#1E3F73" stroke-width="7"></path><rect x="-44" y="-204" width="88" height="17" rx="8" fill="#F4D35E"></rect>
+<path d="M-12 -92 L-20 -14 M12 -92 L22 -18" stroke="#F3C79F" stroke-width="17" stroke-linecap="round"></path><path d="M-28 -24 H-11 M14 -26 H31" stroke="#ffffff" stroke-width="9"></path><path d="M-10 -16 C-10 -2 -14 0 -22 0 H-42 C-44 -10 -32 -14 -28 -20 H-11Z M32 -20 C33 -6 30 -4 24 -4 H4 C2 -13 12 -16 15 -22 H31Z" fill="#F4F7FA"></path>
+<path d="M-28 -120 H28 L33 -62 H5 L0 -88 L-5 -62 H-33Z" fill="#5B6770"></path>
+<path d="M28 -172 C46 -162 50 -146 34 -134" stroke="#F06A4E" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><path d="M36 -132 L18 -132" stroke="#F3C79F" stroke-width="12" stroke-linecap="round"></path>
+<path d="M-30 -182 Q0 -192 30 -182 L28 -114 H-28Z" fill="#F06A4E"></path><path d="M-29 -160 H29 M-28 -140 H28" stroke="#ffffff" stroke-width="7"></path><path d="M-22 -184 V-116 M22 -184 V-116" stroke="#1E3F73" stroke-width="7"></path>
+<path d="M-13 -186 L-6 -152 M13 -186 L6 -152" stroke="#231A1E" stroke-width="3"></path><rect x="-15" y="-154" width="30" height="20" rx="4" fill="#3B4650"></rect><rect x="-5" y="-159" width="10" height="7" rx="2" fill="#3B4650"></rect><circle cy="-144" r="7" fill="#BFE9F8" stroke="#ffffff" stroke-width="2"></circle>
+<path d="M-28 -172 C-46 -174 -58 -186 -62 -204" stroke="#F06A4E" stroke-width="20" fill="none" stroke-linecap="round"></path><path d="M-61 -203 L-65 -220" stroke="#F3C79F" stroke-width="12" stroke-linecap="round"></path><g transform="translate(-66 -226) rotate(0)"><rect x="-10.500" y="-12" width="21" height="24" rx="8" fill="#F3C79F"></rect><path d="M-9.500 -5.500 H5 M-10 0.500 H5 M-9.500 6.500 H5" stroke="#8A3414" stroke-opacity=".38" stroke-width="1.700" stroke-linecap="round"></path><path d="M8 6 C10 0 9 -5 5 -8" stroke="#F3C79F" stroke-width="7" stroke-linecap="round" fill="none"></path><path d="M4.500 7 C6.500 1 5.500 -3 1.500 -6.500" stroke="#8A3414" stroke-opacity=".38" stroke-width="1.700" stroke-linecap="round" fill="none"></path></g>
+<rect x="-9" y="-202" width="18" height="18" fill="#DDAA80"></rect><circle cx="-28" cy="-218" r="6" fill="#F3C79F"></circle><circle cx="28" cy="-218" r="6" fill="#F3C79F"></circle>
+<path d="M-27 -226 C-27 -258 27 -258 27 -226 V-218 C27 -200 14 -190 0 -190 C-14 -190 -27 -200 -27 -218Z" fill="#F3C79F"></path><circle cx="-10" cy="-218" r="3.600" fill="#15100F"></circle><circle cx="10" cy="-218" r="3.600" fill="#15100F"></circle><path d="M-16 -227.500 q5 -4 11 -1 M5 -228.500 q6 -3 11 1" stroke="#1B1517" stroke-width="2.500" fill="none" stroke-linecap="round"></path><path d="M-9 -206 Q0 -196 9 -206Z" fill="#ffffff" stroke="#B4302A" stroke-width="2.500" stroke-linejoin="round"></path><circle cx="-18" cy="-209" r="4.500" fill="#F09A86"></circle><circle cx="18" cy="-209" r="4.500" fill="#F09A86"></circle><path d="M-30 -210 C-35 -228 -34 -250 -18 -258 C-10 -268 14 -268 20 -259 C35 -252 35 -228 30 -210 L26 -224 L21 -233 L13 -227 L6 -236 L-3 -227 L-12 -235 L-20 -226 L-26 -223Z" fill="#1B1517"></path><path d="M-10 -256 C-3 -261 7 -261 14 -256" stroke="#5A4A4E" stroke-width="2.500" fill="none" stroke-linecap="round"></path>
+</g></defs></svg>
+<section class="hero" style="position: relative; overflow: hidden">
+<div class="wrap" style="position: relative; z-index: 2; padding-top: 44px; pointer-events: none"><div style="max-width: 560px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
+<h1 style="margin: 0; font-weight: 900; font-size: clamp(38px, 4.4vw, 58px); line-height: 1.1; letter-spacing: -0.02em"><span data-t="h1">Предложить</span><br><span class="hl" data-t="h2">слово</span></h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.45; font-weight: 500; max-width: 410px" data-t="lead">Нашёл ошибку или слово, которого у нас нет? Напиши, верблюд доставит.</p></div></div>
+<div class="stage" style="--h: 460; --ph: 220"><svg class="wide" viewBox="0 0 1440 460" aria-hidden="true"><use href="#sun" transform="translate(700 96) scale(0.46)"></use><use href="#cloud" transform="translate(1330 84) scale(0.8)"></use><use href="#cloud" transform="translate(-160 130) scale(1)"></use><use href="#cloud" transform="translate(1640 130) scale(1)"></use>
+<path d="M-900 290 L-560 190 L-300 270 L-120 262 L300 284 L470 250 L640 262 L800 150 L960 250 L1130 180 L1300 262 L1440 212 L1800 280 L2300 220 V460 H-900Z" fill="#1A8DBB"></path><path d="M800 150 L754 182 L776 179 L792 195 L808 178 L828 190 L846 182Z" fill="#ffffff"></path>
+<path d="M-900 290 C-300 262 160 296 700 264 S1200 250 1440 262 S2000 250 2300 270 V520 H-900Z" fill="#74C45C"></path>
+<path d="M-900 326 C-300 304 200 330 700 304 S1200 290 1440 302 S2000 292 2300 310 V520 H-900Z" fill="#A4D94A"></path>
+<path d="M-900 400 C-300 380 300 404 760 392 S1300 384 1500 392 S2000 384 2300 396 V432 C1800 420 1500 428 1300 424 S800 430 500 434 S-300 420 -900 436Z" fill="#F2DCA2"></path>
+<ellipse cx="860" cy="418" rx="150" ry="9" fill="#E3C98A"></ellipse><use href="#camel" transform="translate(860 416) scale(1.06)"></use>
+<ellipse cx="1180" cy="420" rx="62" ry="7" fill="#E3C98A"></ellipse><g data-guest="en" style="display: none"><g transform="translate(1180 420) scale(1)"><g transform="translate(-70 -250) rotate(-10)"><use href="#letter"></use></g><use href="#guestF"></use></g></g><g data-guest="ru"><g transform="translate(1180 420) scale(1)"><g transform="translate(-70 -250) rotate(-10)"><use href="#letter"></use></g><use href="#guestruF"></use></g></g><g data-guest="jp" style="display: none"><g transform="translate(1180 420) scale(1)"><g transform="translate(-70 -250) rotate(-10)"><use href="#letter"></use></g><use href="#guestjpF"></use></g></g>
+<use href="#tul2" transform="translate(1356 424) scale(0.8)"></use><use href="#tul3" transform="translate(1310 440) scale(0.62)"></use><use href="#tul1" transform="translate(1412 436) scale(0.84)"></use><use href="#tul2" transform="translate(1510 430) scale(0.9)"></use><use href="#tul3" transform="translate(-70 430) scale(0.8)"></use></svg><svg class="narrow" viewBox="0 0 390 220" aria-hidden="true"><use href="#cloud" transform="translate(60 34) scale(0.34)"></use><path d="M0 124 L70 70 L130 118 L200 62 L280 122 L340 90 L390 116 V170 H0Z" fill="#1A8DBB"></path><path d="M200 62 L177 81 L189 79 L198 88 L207 78 L221 84Z" fill="#ffffff"></path><path d="M0 126 C120 112 260 118 390 124 V221 H0Z" fill="#74C45C"></path><path d="M0 142 C120 132 260 134 390 140 V221 H0Z" fill="#A4D94A"></path><path d="M0 184 C120 176 260 180 390 178 V204 C260 204 120 206 0 208Z" fill="#F2DCA2"></path><ellipse cx="124" cy="198" rx="86" ry="6" fill="#E3C98A"></ellipse><use href="#camel" transform="translate(122 197) scale(0.62)"></use><ellipse cx="312" cy="198" rx="36" ry="4.500" fill="#E3C98A"></ellipse><g data-guest="en" style="display: none"><g transform="translate(312 198) scale(0.6)"><g transform="translate(-70 -250) rotate(-10)"><use href="#letter"></use></g><use href="#guestF"></use></g></g><g data-guest="ru"><g transform="translate(312 198) scale(0.6)"><g transform="translate(-70 -250) rotate(-10)"><use href="#letter"></use></g><use href="#guestruF"></use></g></g><g data-guest="jp" style="display: none"><g transform="translate(312 198) scale(0.6)"><g transform="translate(-70 -250) rotate(-10)"><use href="#letter"></use></g><use href="#guestjpF"></use></g></g></svg>
+<button class="at wd label  wideonly" lang="kk" style="--x: 846; --y: 440; --px: 0; --py: 0">түйе<span class="pop "><span class="popw" lang="kk">түйе</span><span class="rows" data-rows="tuie"><span class="row"><span class="tag n">СУЩ</span><span>верблюд</span></span></span></span></button><button class="at wd label  wideonly" lang="kk" style="--x: 1106; --y: 116; --px: 0; --py: 0">хат<span class="pop "><span class="popw" lang="kk">хат</span><span class="rows" data-rows="hat"><span class="row"><span class="tag n">СУЩ</span><span>письмо</span></span></span></span></button>
+</div></section>
+<svg aria-hidden="true" style="display: block; width: 100%; height: 34px"><defs><pattern id="baskur" width="48" height="34" patternUnits="userSpaceOnUse"><rect width="48" height="34" fill="#E1302A"></rect><rect y="0" width="48" height="4" fill="#FFD21F"></rect><rect y="30" width="48" height="4" fill="#FFD21F"></rect><path d="M24 7 L35 17 L24 27 L13 17Z" fill="#FFD21F"></path><path d="M24 12.500 L29 17 L24 21.500 L19 17Z" fill="#E1302A"></path><path d="M0 11 L6 17 L0 23Z M48 11 L42 17 L48 23Z" fill="#FFFCF1"></path></pattern></defs><rect width="100%" height="34" fill="url(#baskur)"></rect></svg>
+<main style="background: #EAF6FA; position: relative; z-index: 2; padding: 48px 0 72px"><div class="wrap cols">
+<div class="sheet">
+<div data-view="form">
+<div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" class="tab on" data-type="new_word" data-t="t1">Слово или перевод</button><button type="button" role="tab" aria-selected="false" class="tab" data-type="bug" data-t="t2">Что-то не работает</button><button type="button" role="tab" aria-selected="false" class="tab" data-type="feedback" data-t="t3">Отзыв</button></div>
+<form id="suggest-form">
+<div class="rows" data-type-only="new_word"><label class="fld"><span class="lb" data-t="word">Казахское слово</span><input class="in" type="text" name="content_main" placeholder="Например: Сәлем" data-attr="placeholder:wordp" required></label><label class="fld"><span class="lb"><span data-t="tr">Перевод (RU / EN / JP)</span><span class="opt" data-t="opt">необязательно</span></span><input class="in" type="text" name="content_sub" placeholder="Привет / Hello / こんにちは" data-attr="placeholder:trp"></label><label class="fld"><span class="lb"><span data-t="com">Комментарий</span><span class="opt" data-t="opt">необязательно</span></span><textarea class="in" name="extra" placeholder="Дополнительная информация, пример использования" data-attr="placeholder:comp" style="height: 104px"></textarea></label><label class="fld"><span class="lb"><span data-t="mail">Email для ответа</span><span class="opt" data-t="opt">необязательно</span></span><input class="in" type="email" name="email" placeholder="name@example.com"></label></div>
+<div class="rows" data-type-only="bug" hidden><label class="fld"><span class="lb" data-t="bug">Что произошло</span><textarea class="in" name="content_main" placeholder="Опиши проблему" data-attr="placeholder:bugp" style="height: 120px" required></textarea></label><label class="fld"><span class="lb"><span data-t="br">Браузер и версия</span><span class="opt" data-t="opt">необязательно</span></span><input class="in" type="text" name="content_sub" placeholder="Например: Chrome 120, Firefox 121" data-attr="placeholder:brp"></label><div class="fld"><span class="lb"><span data-t="shot">Скриншот</span><span class="opt" data-t="opt">необязательно</span></span>
+<label class="drop"><input type="file" name="screenshot" class="fi" accept="image/png,image/jpeg,image/webp"><svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><rect x="1.500" y="4" width="27" height="20" rx="4" fill="#1C5FA8"></rect><rect x="9" y="0.500" width="12" height="7" rx="2.500" fill="#1C5FA8"></rect><circle cx="15" cy="14" r="6" fill="#ffffff"></circle><circle cx="15" cy="14" r="3" fill="#2FBFE3"></circle></svg><b data-t="pick">Выбрать файл</b><span class="help" data-t="shoth">PNG, JPG или WEBP, до 5 МБ</span></label>
+<div id="file-row" hidden class="file"><span class="fn"></span><button type="button" class="x" id="file-remove" aria-label="Убрать файл" data-attr="aria-label:rm">✕</button></div>
+<div id="file-big" hidden class="bad" role="alert" data-t="big">Файл больше 5 МБ. Выбери поменьше.</div></div><label class="fld"><span class="lb"><span data-t="mail">Email для ответа</span><span class="opt" data-t="opt">необязательно</span></span><input class="in" type="email" name="email" placeholder="name@example.com"></label></div>
+<div class="rows" data-type-only="feedback" hidden><label class="fld"><span class="lb" data-t="msg">Твоё сообщение</span><textarea class="in" name="content_main" placeholder="Отзыв, предложения или слова благодарности" data-attr="placeholder:msgp" style="height: 180px" required></textarea></label><label class="fld"><span class="lb"><span data-t="mail">Email для ответа</span><span class="opt" data-t="opt">необязательно</span></span><input class="in" type="email" name="email" placeholder="name@example.com"></label></div>
+<div id="form-error" hidden class="bad" role="alert" data-t="err">Не получилось отправить. Попробуй позже.</div>
+<button type="submit" id="send" class="btn send" style="border: 0; cursor: pointer; font-family: inherit" data-t="send">Отправить</button>
+</form></div>
+<div data-view="sent" hidden class="thanks" role="status"><svg viewBox="0 0 420 270" aria-hidden="true"><path d="M40 236 C40 90 120 20 210 20 S380 90 380 236Z" fill="#CDEFF9"></path><path d="M20 240 C120 218 300 218 400 240 C300 262 120 262 20 240Z" fill="#A4D94A"></path><use href="#girl" transform="translate(156 246) scale(0.8)"></use><g transform="translate(296 244) scale(.62)"><use href="#camel"></use></g></svg>
+<div class="hey" lang="kk">Рахмет!</div>
+<h2 style="margin: 0; font-weight: 900; font-size: clamp(27px, 2.9vw, 38px); line-height: 1.15; letter-spacing: -0.02em" data-t="ok">Сообщение у нас!</h2>
+<div class="rows" data-type-only="new_word"><p data-t="ok1">Мы разберём его, и подходящее слово войдёт в следующую версию.</p></div><p data-t="ok2">Спасибо, что помогаешь сделать QazRikai лучше.</p>
+<button type="button" class="btn send" id="again" style="border: 0; cursor: pointer; font-family: inherit" data-t="again">Отправить ещё</button></div>
+</div>
+<aside class="side">
+<div class="rows" data-type-only="new_word"><div class="note yel"><h3 data-t="rt">Правила словаря</h3><ul class="list"><li data-t="r1">Не больше 5 основных значений для каждой части речи.</li><li data-t="r2">Только основной смысл, без переносных и устаревших значений.</li><li data-t="r3">Перевод как можно короче.</li></ul></div><div class="note"><h3 data-t="nt">Что будет дальше</h3><p data-t="n1">Слово не попадает в словарь само: сначала мы его разбираем.</p></div></div>
+<div class="note"><a href="/privacy" style="font-weight: 700; font-size: 17px" data-t="n2">Что мы получаем через форму</a></div>
+</aside></div></main>
+<footer class="foot" style="background: #0B2A3C; color: #ffffff; position: relative; z-index: 2">
+<div style="max-width: 1200px; margin: 0 auto; padding: 30px 20px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px 32px; font-size: 16px; font-weight: 500">
+<div style="display: flex; flex-wrap: wrap; gap: 14px 28px">
+<a href="/news" style="text-decoration: none" data-t="c.news">Что нового?</a>
+<a href="/qa" style="text-decoration: none" data-t="c.qa">Вопросы и ответы</a>
+<a href="/suggest" style="text-decoration: none" data-t="c.nav2">Предложить слово</a>
+<a href="/privacy" style="text-decoration: none" data-t="c.priv">Конфиденциальность</a>
+<a href="mailto:support@qazrikai.com" style="text-decoration: none" data-t="c.mail">Написать нам</a>
+<a href="https://www.buymeacoffee.com/qazrikai" style="text-decoration: none" data-t="c.thanks">☕ Сказать спасибо</a>
+</div>
+<div style="color: #B9CBD5; font-weight: 400">© 2027 QazRikai</div>
+</div>
+</footer>
+</div>
+<script>
+// Тексты этой страницы. Ключ стоит в data-t или data-attr нужного элемента. Общие тексты (меню и подвал) лежат в assets/site.js.
+window.PAGE = {
+ "ru": {
+  "h1": "Предложить",
+  "h2": "слово",
+  "lead": "Нашёл ошибку или слово, которого у нас нет? Напиши, верблюд доставит.",
+  "t1": "Слово или перевод",
+  "t2": "Что-то не работает",
+  "t3": "Отзыв",
+  "word": "Казахское слово",
+  "wordp": "Например: Сәлем",
+  "tr": "Перевод (RU / EN / JP)",
+  "trp": "Привет / Hello / こんにちは",
+  "com": "Комментарий",
+  "comp": "Дополнительная информация, пример использования",
+  "mail": "Email для ответа",
+  "opt": "необязательно",
+  "bug": "Что произошло",
+  "bugp": "Опиши проблему",
+  "br": "Браузер и версия",
+  "brp": "Например: Chrome 120, Firefox 121",
+  "shot": "Скриншот",
+  "pick": "Выбрать файл",
+  "shoth": "PNG, JPG или WEBP, до 5 МБ",
+  "big": "Файл больше 5 МБ. Выбери поменьше.",
+  "rm": "Убрать файл",
+  "msg": "Твоё сообщение",
+  "msgp": "Отзыв, предложения или слова благодарности",
+  "send": "Отправить",
+  "ok": "Сообщение у нас!",
+  "ok1": "Мы разберём его, и подходящее слово войдёт в следующую версию.",
+  "ok2": "Спасибо, что помогаешь сделать QazRikai лучше.",
+  "again": "Отправить ещё",
+  "err": "Не получилось отправить. Попробуй позже.",
+  "rt": "Правила словаря",
+  "r1": "Не больше 5 основных значений для каждой части речи.",
+  "r2": "Только основной смысл, без переносных и устаревших значений.",
+  "r3": "Перевод как можно короче.",
+  "nt": "Что будет дальше",
+  "n1": "Слово не попадает в словарь само: сначала мы его разбираем.",
+  "n2": "Что мы получаем через форму",
+  "title": "QazRikai: Предложить слово",
+  "description": "Нашёл ошибку или слово, которого у нас нет? Напиши, верблюд доставит."
+ },
+ "kk": {
+  "h1": "Сөз",
+  "h2": "ұсыну",
+  "lead": "Қате немесе сөздікте жоқ сөз таптыңыз ба? Жазыңыз, түйе жеткізеді.",
+  "t1": "Сөз немесе аударма",
+  "t2": "Ақаулық",
+  "t3": "Пікір",
+  "word": "Қазақ сөзі",
+  "wordp": "Мысалы: Сәлем",
+  "tr": "Аударма (RU / EN / JP)",
+  "trp": "Привет / Hello / こんにちは",
+  "com": "Түсініктеме",
+  "comp": "Қосымша ақпарат, қолдану мысалы",
+  "mail": "Жауап үшін email",
+  "opt": "міндетті емес",
+  "bug": "Не болды",
+  "bugp": "Мәселені сипаттаңыз",
+  "br": "Браузер және нұсқасы",
+  "brp": "Мысалы: Chrome 120, Firefox 121",
+  "shot": "Скриншот",
+  "pick": "Файл таңдау",
+  "shoth": "PNG, JPG немесе WEBP, 5 МБ дейін",
+  "big": "Файл 5 МБ-тан үлкен. Кішірегін таңдаңыз.",
+  "rm": "Файлды алып тастау",
+  "msg": "Сіздің хабарламаңыз",
+  "msgp": "Пікіріңіз, ұсыныстарыңыз немесе алғыс сөздеріңіз",
+  "send": "Жіберу",
+  "ok": "Хабарламаңызды алдық!",
+  "ok1": "Оны қарап шығамыз, лайықты сөз келесі нұсқаға кіреді.",
+  "ok2": "QazRikai-ді жақсартуға көмектескеніңізге рахмет.",
+  "again": "Тағы жіберу",
+  "err": "Жіберілмеді. Кейінірек қайталап көріңіз.",
+  "rt": "Сөздік ережелері",
+  "r1": "Әр сөз табы үшін 5-тен артық негізгі мағына жоқ.",
+  "r2": "Тек негізгі мағына, ауыспалы немесе ескірген мағыналарсыз.",
+  "r3": "Аударма барынша ықшам.",
+  "nt": "Әрі қарай не болады",
+  "n1": "Сөз сөздікке өздігінен қосылмайды: алдымен біз оны қарап шығамыз.",
+  "n2": "Форма арқылы не аламыз",
+  "title": "QazRikai: Сөз ұсыну",
+  "description": "Қате немесе сөздікте жоқ сөз таптыңыз ба? Жазыңыз, түйе жеткізеді."
+ },
+ "en": {
+  "h1": "Suggest",
+  "h2": "a word",
+  "lead": "Found a mistake or a word we don’t have? Write to us, the camel will deliver it.",
+  "t1": "Word or translation",
+  "t2": "Something’s broken",
+  "t3": "Feedback",
+  "word": "Kazakh word",
+  "wordp": "Example: Сәлем",
+  "tr": "Translation (RU / EN / JP)",
+  "trp": "Привет / Hello / こんにちは",
+  "com": "Comment",
+  "comp": "Additional info, usage example",
+  "mail": "Email for a reply",
+  "opt": "optional",
+  "bug": "What happened",
+  "bugp": "Describe the problem",
+  "br": "Browser and version",
+  "brp": "Example: Chrome 120, Firefox 121",
+  "shot": "Screenshot",
+  "pick": "Choose a file",
+  "shoth": "PNG, JPG or WEBP, up to 5 MB",
+  "big": "This file is over 5 MB. Please choose a smaller one.",
+  "rm": "Remove the file",
+  "msg": "Your message",
+  "msgp": "Feedback, suggestions or words of appreciation",
+  "send": "Send",
+  "ok": "We’ve got your message!",
+  "ok1": "We’ll review it, and a word that fits will be in the next version.",
+  "ok2": "Thank you for helping make QazRikai better.",
+  "again": "Send another",
+  "err": "It didn’t go through. Please try again later.",
+  "rt": "Dictionary rules",
+  "r1": "No more than 5 core meanings per part of speech.",
+  "r2": "Only basic meanings, no figurative or archaic ones.",
+  "r3": "Translations as short as possible.",
+  "nt": "What happens next",
+  "n1": "Words don’t go into the dictionary by themselves: we review each one first.",
+  "n2": "What the form sends us",
+  "title": "QazRikai: Suggest a word",
+  "description": "Found a mistake or a word we don’t have? Write to us, the camel will deliver it."
+ },
+ "ja": {
+  "h1": "単語を",
+  "h2": "提案する",
+  "lead": "間違いや、辞書にない単語を見つけましたか？ラクダがお届けします。",
+  "t1": "単語・翻訳",
+  "t2": "不具合",
+  "t3": "ご意見",
+  "word": "カザフ語の単語",
+  "wordp": "例：Сәлем",
+  "tr": "翻訳（RU / EN / JP）",
+  "trp": "Привет / Hello / こんにちは",
+  "com": "コメント",
+  "comp": "追加情報、使用例",
+  "mail": "返信用メールアドレス",
+  "opt": "任意",
+  "bug": "何が起こりましたか",
+  "bugp": "問題を説明してください",
+  "br": "ブラウザとバージョン",
+  "brp": "例：Chrome 120, Firefox 121",
+  "shot": "スクリーンショット",
+  "pick": "ファイルを選択",
+  "shoth": "PNG、JPG、WEBP、最大5 MB",
+  "big": "ファイルが5 MBを超えています。小さいものを選んでください。",
+  "rm": "ファイルを削除",
+  "msg": "メッセージ",
+  "msgp": "感想、提案、感謝の言葉など",
+  "send": "送信",
+  "ok": "メッセージを受け取りました！",
+  "ok1": "内容を確認し、適切な単語は次のバージョンに追加します。",
+  "ok2": "QazRikaiの改善にご協力いただき、ありがとうございます。",
+  "again": "もう一度送る",
+  "err": "送信できませんでした。後でもう一度お試しください。",
+  "rt": "辞書のルール",
+  "r1": "基本的な意味は品詞ごとに5つまで。",
+  "r2": "基本的な意味のみ。比喩的な意味や古い意味は含みません。",
+  "r3": "翻訳はできるだけ短く。",
+  "nt": "送信後の流れ",
+  "n1": "単語は自動では追加されません。まず一つずつ確認します。",
+  "n2": "フォームで届くもの",
+  "title": "QazRikai: 単語を提案",
+  "description": "間違いや、辞書にない単語を見つけましたか？ラクダがお届けします。"
+ }
+};
+</script>
+<script src="assets/site.js"></script>
+<script src="assets/suggest.js"></script>
 </body>
 </html>

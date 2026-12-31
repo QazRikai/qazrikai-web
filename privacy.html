@@ -1,199 +1,352 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QazRikai — Конфиденциальность / Privacy Policy</title>
-    <meta name="description" content="Какие данные видит расширение QazRikai. What data the QazRikai extension sees.">
-    <link rel="icon" type="image/png" href="icon128.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QazRikai: Конфиденциальность</title>
+<meta name="description" content="Расширение не собирает данные о вас. Текст, который вы читаете, остаётся в вашем браузере.">
+<link rel="canonical" href="https://qazrikai.com/privacy">
+<link rel="icon" type="image/png" href="icon128.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QazRikai">
+<meta property="og:url" content="https://qazrikai.com/privacy">
+<meta property="og:title" content="QazRikai: Конфиденциальность">
+<meta property="og:description" content="Расширение не собирает данные о вас. Текст, который вы читаете, остаётся в вашем браузере.">
+<meta property="og:image" content="https://qazrikai.com/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;900&display=swap">
+<style>
+body{margin:0;background:#2FBFE3}
+p{text-wrap:pretty}h1:lang(ja),h2:lang(ja),h3:lang(ja){word-break:auto-phrase}
+a{color:#0B2A3C}a:hover{color:#E5322D}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.stage{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,1440px);container-type:inline-size;z-index:1}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.narrow,.narrowonly{display:none}
+.at{position:absolute;left:calc(var(--x)/1440*100%);top:calc(var(--y)/var(--h)*100%);transform:translate(-50%,-50%)}
+.stage:has(.wd:hover,.wd:focus-visible){z-index:3}.at:hover,.at:focus-visible,.at:focus-within{z-index:9}
+.wd{font:700 clamp(15px,1.62cqw,23px)/1.2 Onest,sans-serif;color:#0B2A3C;border:0;cursor:pointer;white-space:nowrap;text-align:left}
+.wd:focus-visible{outline:3px solid #0B2A3C;outline-offset:3px}
+.label{background:#fff;border-radius:.45em;padding:.16em .55em .22em}
+.say{position:relative;background:transparent;border-radius:.3em;padding:.08em .22em .12em}
+.wd:hover,.wd:focus-visible,.wd.on{background:#FFD21F}
+.bubble{background:#fff;border-radius:1.2em;padding:.5em .75em;font-size:clamp(15px,1.62cqw,23px);white-space:nowrap}
+.bubble::after{content:"";position:absolute;top:calc(100% - 2px);left:var(--tail);width:1.1em;height:.8em;background:#fff;clip-path:polygon(0 0,100% 0,60% 100%)}
+.pop{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);width:max-content;min-width:180px;max-width:300px;box-sizing:border-box;background:#fff;border-radius:16px;padding:12px 17px 14px;box-shadow:0 14px 34px rgba(11,42,60,.28);pointer-events:none;opacity:0;visibility:hidden;transition:opacity .18s;z-index:9;white-space:normal;text-align:left;display:block}
+.pop.down{bottom:auto;top:calc(100% + 10px)}.pop.left{left:-8px;transform:none}.pop.right{left:auto;right:-8px;transform:none}
+.wd:hover>.pop,.wd:focus-visible>.pop,.pop.open{opacity:1;visibility:visible}
+.popw{display:block;font:700 25px/1.2 Onest,sans-serif;color:#0B2A3C;padding-bottom:7px;border-bottom:1px solid #D8E3E8}
+.row{display:flex;align-items:baseline;gap:10px;padding-top:7px;font:500 18px/1.3 Onest,sans-serif;color:#1F2937}
+.tag{border-radius:5px;padding:2px 8px;font-size:13px;font-weight:700;white-space:nowrap}
+.gram{display:block;margin-top:8px;padding-top:7px;border-top:1px dashed #C4D3DA;font:400 15px/1.4 Onest,sans-serif;color:#4A6172}
+.gram b{color:#4B4BC4;white-space:nowrap}
+.hl{display:inline-block;line-height:1.12;background:#FFD21F;padding:0 12px 4px;margin-left:-12px;border-radius:10px}
+.btn{display:inline-block;background:#0B2A3C;color:#fff;text-decoration:none;font-weight:700;font-size:17px;padding:15px 24px;border-radius:40px}
+.btn:hover{color:#FFD21F}
+.foot a{color:#fff}.foot a:hover{color:#FFD21F}
+@media (max-width:760px){
+.nav{display:none}.logo{height:34px!important;margin-left:-8px}.lang button{min-width:38px!important}
+.stage{position:relative;left:0;transform:none;width:100%}
+.narrow{display:block}.wide,.wideonly{display:none!important}.narrowonly{display:block}
+.at{left:calc(var(--px)/390*100%);top:calc(var(--py)/var(--ph)*100%)}
+.wd,.bubble{font-size:clamp(13px,3.8cqw,28px)}
+.bubble{padding:.4em .5em}
+.wd{pointer-events:none}
+}
+@media (max-width:880px){.nav{display:none}}
+@media (prefers-reduced-motion:reduce){.pop{transition:none}}
 
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+.hero{height:max(430px,min(34.7vw,500px))}.stage{aspect-ratio:1440/500}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:#fff;border-radius:24px;padding:26px 28px 28px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.card.big p{font-size:19px!important}.demo{margin-top:auto;align-self:stretch;background:#EAF6FA;border-radius:16px;padding:20px 22px 22px;display:flex;flex-wrap:wrap;gap:12px 10px;align-items:center}
+.demo i{height:10px;border-radius:5px;background:#BFE3EF}.demo b{position:relative;background:#FFD21F;border-radius:.35em;padding:.1em .35em .16em;font-size:20px;line-height:1.2}.demo svg{position:absolute;left:62%;top:58%}
+.list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;font-size:17px;line-height:1.45}.list li{position:relative;padding-left:26px}.list li::before{content:"";position:absolute;left:3px;top:.42em;width:11px;height:11px;background:#FFD21F;transform:rotate(45deg);border-radius:2px}
+.last{margin:auto 0 0;align-self:stretch;border-top:2px solid #EAF6FA;padding-top:16px;line-height:1.5}
+.card.big{grid-row:span 2}.ch{display:flex;align-items:center;gap:18px}
+@media (max-width:760px){.card.big p{font-size:17px!important}.hero{height:auto}.stage{aspect-ratio:390/250;margin-top:20px}.grid{grid-template-columns:minmax(0,1fr)}.card{padding:22px 20px 24px}.ch{gap:14px}}
+[hidden]{display:none!important}.rows{display:contents}
+.lang button{border:0;background:transparent;color:#3B5A6B;font:700 14px Onest,sans-serif;min-width:44px;height:40px;border-radius:40px;cursor:pointer}.lang button.cur{background:#0B2A3C;color:#fff}
+.tag.n,.tag0.n{background:#DCFCE7;color:#0F6B31}.tag.v,.tag0.v{background:#DBEAFE;color:#1E40AF}.tag.p,.tag0.p{background:#FAE8FF;color:#86198F}.tag.o,.tag0.o{background:#E5E9F5;color:#3A4470}
+[lang=ja],[lang=ja] *{font-family:Onest,"Noto Sans JP","Hiragino Sans","Yu Gothic",Meiryo,sans-serif!important}
+[lang=ja],[lang=ja] .btn,[lang=ja] .think,[lang=ja] .bubble{line-height:1.275}
+[lang=ja] .hl{padding:.1em 12px 0}
+[lang=ja] .tag{padding:3px 8px 1px}
+[lang=ja] .btn{padding-top:16px;padding-bottom:14px}
+[lang=ja] .btn.send{padding-top:19px;padding-bottom:16px}
+[lang=ja] .tab{padding-top:15px;padding-bottom:12px}
+[lang=ja] .b:not(.demo){padding-top:16px;padding-bottom:14px}
+@media (max-width:760px){[lang=ja] .b:not(.demo){padding-top:14px;padding-bottom:11px}[lang=ja] .tab{padding-top:16px;padding-bottom:12px}}
+[lang=ja] .think{padding:.64em 1.1em .46em}
+[lang=ja] .ask span{padding-top:2px}
+[lang=ja] .soon{padding-top:5px;padding-bottom:3px}
 
-    <style>
-        :root {
-            --primary: #008DAD;
-            --accent: #F6C400;
-            --dark: #1a1a2e;
-            --light: #f8f9fa;
-            --white: #ffffff;
-            --text: #2d3748;
-            --text-light: #718096;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'DM Sans', sans-serif;
-            color: var(--text);
-            background: linear-gradient(180deg, var(--light) 0%, white 50%);
-            line-height: 1.6;
-            min-height: 100vh;
-        }
-
-        /* --- HEADER --- */
-        header {
-            background-color: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 2px 20px rgba(0, 141, 173, 0.08);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid rgba(0, 141, 173, 0.1);
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            text-decoration: none;
-            transition: transform 0.3s ease;
-        }
-
-        .logo:hover {
-            transform: scale(1.05);
-        }
-
-        .logo img {
-            height: 35px;
-            filter: drop-shadow(0 2px 8px rgba(0, 141, 173, 0.2));
-        }
-
-        .btn-home {
-            padding: 10px 24px;
-            background: var(--accent);
-            color: var(--dark);
-            text-decoration: none;
-            border-radius: 50px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        .btn-home:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(246, 196, 0, 0.3);
-        }
-
-        main {
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 0 30px;
-        }
-
-        section {
-            background: white;
-            padding: 35px;
-            margin-bottom: 24px;
-            border-radius: 25px;
-            border: 2px solid rgba(0, 141, 173, 0.1);
-            box-shadow: 0 10px 40px rgba(0, 141, 173, 0.1);
-        }
-
-        h1, h2 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.6rem;
-            line-height: 1.3;
-            margin-bottom: 16px;
-            color: var(--dark);
-        }
-
-        section p + p { margin-top: 14px; }
-        section a { color: var(--primary); }
-
-        footer {
-            background: var(--dark);
-            color: #a0aec0;
-            padding: 20px 30px;
-            text-align: center;
-            
-        }
-
-        .footer-links {
-            margin-bottom: 15px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .footer-links a, 
-        .footer-links .static-text {
-            color: white;
-            text-decoration: none;
-            transition: color 0.3s;
-            font-size: 0.95rem;
-        }
-
-        .footer-links .static-text {
-            cursor: text; /* Чтобы было понятно, что это текст, а не ссылка */
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .footer-links a:hover {
-            color: var(--accent);
-        }
-
-        .footer-copyright {
-            font-size: 0.85rem;
-            color: #6b7280;
-            margin-top: 10px;
-        }
-
-        @media (max-width: 768px) {
-            main { margin: 24px auto; padding: 0 16px; }
-            section { padding: 24px 20px; }
-        }
-    </style>
+</style>
+<script>
+// Язык выбирается до показа страницы, чтобы русский текст не мелькал. Порядок: ?lang=, прошлый выбор, язык браузера.
+(function(){var L=['kk','ru','en','ja'],q=new URLSearchParams(location.search).get('lang'),s=null,n=(navigator.language||'').toLowerCase();try{s=localStorage.getItem('qazrikai_lang')}catch(e){}
+var l=L.indexOf(q)>-1?q:L.indexOf(s)>-1?s:/^(kk|kz)/.test(n)?'kk':/^ru/.test(n)?'ru':/^ja/.test(n)?'ja':'en',h=document.documentElement;
+window.QR_LANG=l;if(l!=='ru'){h.style.visibility='hidden';setTimeout(function(){h.style.visibility=''},2000)}})();
+</script>
 </head>
 <body>
-
-    <header>
-        <div class="nav-container">
-            <a href="/" class="logo">
-                <img src="logo.png" alt="QazRikai Logo">
-            </a>
-            <a href="/" class="btn-home">qazrikai.com</a>
-        </div>
-    </header>
-
-    <main>
-        <section lang="ru" id="ru">
-            <h1>Конфиденциальность QazRikai</h1>
-            <p><strong>Расширение.</strong> Чтобы показать перевод, расширение читает текст рядом с курсором и ищет слово в словаре, который лежит внутри самого расширения. Этот текст не сохраняется и никуда не отправляется. Расширение не собирает личные данные, историю посещений и статистику. Настройки (язык, место окна, клавиша, разбор окончаний) хранятся в вашем браузере.</p>
-            <p><strong>Форма на сайте.</strong> Если вы отправляете слово или отзыв через форму, мы получаем то, что вы в ней написали. Адрес почты указывать необязательно, он нужен только для ответа. Форма работает через сервисы Google. Мы не продаем эти данные и не передаем их для рекламы. Чтобы удалить свое сообщение, напишите на <a href="mailto:support@qazrikai.com">support@qazrikai.com</a>.</p>
-        </section>
-        <section lang="en" id="en">
-            <h2>QazRikai Privacy Policy</h2>
-            <p><strong>The extension.</strong> To show a translation, the extension reads the text near the cursor and looks the word up in a dictionary stored inside the extension itself. This text is not saved and not sent anywhere. The extension does not collect personal data, browsing history or usage statistics. Your settings (language, popup position, activation key, grammar labels) are stored in your browser.</p>
-            <p><strong>The form on this site.</strong> If you send a word or feedback through the form, we receive what you wrote in it. Your email address is optional and is used only to reply. The form runs on Google services. We do not sell this data or share it for advertising. To have your message deleted, write to <a href="mailto:support@qazrikai.com">support@qazrikai.com</a>.</p>
-        </section>
-    </main>
-
-    <footer>
-        <div class="footer-links">
-            <span class="static-text"><i class="fas fa-envelope"></i> support@qazrikai.com</span>
-            
-            <a href="https://www.buymeacoffee.com/qazrikai" target="_blank"><i class="fas fa-coffee"></i> Donate</a>
-            <a href="https://github.com/QazRikai" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-            <a href="/privacy"><i class="fas fa-lock"></i> Конфиденциальность / Privacy</a>
-        </div>
-        <p class="footer-copyright">&copy; 2026 QazRikai</p>
-    </footer>
-
+<div style="font-family: Onest, sans-serif; color: #0B2A3C; background: #2FBFE3; overflow: hidden">
+<header style="background: #ffffff; position: relative; z-index: 3">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap">
+<a href="/" style="display: block"><img src="assets/logo.svg" alt="QazRikai" class="logo" style="height: 44px; width: auto; display: block"></a>
+<div style="display: flex; align-items: center; gap: 24px">
+<a class="nav" href="/news" style="text-decoration: none; font-weight: 500" data-t="c.news">Что нового?</a>
+<a class="nav" href="/qa" style="text-decoration: none; font-weight: 500" data-t="c.qa">Вопросы и ответы</a>
+<a class="nav" href="/suggest" style="text-decoration: none; font-weight: 500" data-t="c.nav2">Предложить слово</a>
+<div class="lang" style="display: flex; gap: 4px; background: #EAF6FA; padding: 4px; border-radius: 40px">
+<button type="button" data-lang="kk">KZ</button><button type="button" data-lang="ru" class="cur">RU</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="ja">JP</button>
+</div>
+</div>
+</div>
+</header>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs>
+<g id="mars"><path d="M-310 4 L-262 -58 L-226 -62 L-196 -108 L-150 -114 L-118 -70 L-84 -76 L-40 -138 L30 -146 L62 -98 L98 -104 L136 -70 L176 -76 L214 -34 L252 -36 L310 4Z" fill="#C9452A"></path><path d="M-284 -30 L-268 -50 L-222 -52 L-196 -92 L-150 -96 L-108 -50 L-76 -56 L-28 -118 L34 -124 L66 -78 L104 -84 L140 -52 L180 -58 L212 -20 L258 -24 L284 -10 L240 -6 L200 -4 L166 -38 L130 -30 L96 -62 L58 -56 L26 -100 L-22 -96 L-66 -36 L-112 -30 L-152 -76 L-190 -72 L-216 -34 L-254 -32Z" fill="#F0905A"></path><path d="M-302 -4 L-254 -32 L-216 -34 L-190 -72 L-152 -76 L-112 -30 L-66 -36 L-22 -96 L26 -100 L58 -56 L96 -62 L130 -30 L166 -38 L200 -4 L240 -6 L250 4 L-306 4Z" fill="#DB5C34"></path><path d="M-240 -16 L-208 -18 L-186 -50 L-156 -54 L-122 -12 L-60 -18 L-16 -72 L20 -76 L50 -34 L92 -42 L122 -12 L160 -18 L176 4 L-256 4Z" fill="#F6C38B"></path><path d="M-226 -4 L-200 -6 L-182 -30 L-158 -34 L-130 0 L-52 -4 L-12 -52 L16 -54 L44 -16 L88 -24 L112 4 L-236 4Z" fill="#C9452A"></path></g>
+<g id="saiga"><path d="M-34 -44 L-38 0 M-20 -42 L-20 0 M24 -44 L22 0 M36 -46 L40 0" stroke="#B9824A" stroke-width="7.500" stroke-linecap="round"></path><path d="M-38 -4 V0 M-20 -4 V0 M22 -4 V0 M40 -4 V0" stroke="#3B2A20" stroke-width="8" stroke-linecap="round"></path>
+<path d="M-48 -62 C-46 -82 -20 -84 6 -82 C30 -84 48 -80 48 -62 C48 -42 30 -36 4 -36 C-26 -36 -48 -40 -48 -62Z" fill="#DDA868"></path><path d="M-40 -46 C-20 -34 30 -34 44 -50 C40 -38 24 -34 2 -34 C-20 -34 -34 -38 -40 -46Z" fill="#FFF3DC"></path><path d="M-46 -70 q-10 4 -10 14" stroke="#FFF3DC" stroke-width="6" fill="none" stroke-linecap="round"></path>
+<path d="M26 -74 C34 -92 40 -104 50 -110 L70 -96 C64 -84 54 -68 46 -60Z" fill="#DDA868"></path><path d="M54 -122 C48 -138 50 -152 58 -164 M66 -122 C64 -138 68 -152 78 -162" stroke="#F0B24A" stroke-width="6" fill="none" stroke-linecap="round"></path><path d="M51 -136 h6 M52 -146 h6 M65 -136 h6 M68 -146 h6" stroke="#C98425" stroke-width="2.500"></path>
+<path d="M46 -120 C36 -128 30 -126 28 -118 C34 -112 42 -110 48 -112Z" fill="#C98F50"></path><path d="M44 -112 C46 -126 66 -130 76 -120 C88 -116 98 -104 98 -90 C98 -80 90 -78 84 -82 C74 -84 50 -88 44 -112Z" fill="#E8B878"></path><path d="M80 -112 C94 -110 102 -98 100 -86 C98 -76 88 -76 84 -82 C80 -90 80 -100 80 -112Z" fill="#D39A58"></path><ellipse cx="93" cy="-82" rx="3.500" ry="4.500" fill="#5A3420"></ellipse><circle cx="66" cy="-110" r="4.500" fill="#15100F"></circle><circle cx="67.500" cy="-111.500" r="1.500" fill="#ffffff"></circle></g>
+<g id="sun"><g fill="#FFD21F"><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(0.0)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(11.25)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(22.5)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(33.75)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(45.0)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(56.25)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(67.5)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(78.75)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(90.0)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(101.25)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(112.5)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(123.75)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(135.0)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(146.25)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(157.5)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(168.75)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(180.0)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(191.25)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(202.5)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(213.75)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(225.0)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(236.25)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(247.5)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(258.75)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(270.0)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(281.25)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(292.5)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(303.75)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(315.0)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(326.25)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(337.5)"></path><path d="M0 -86 q9 -17 0 -36 q-9 19 0 36z" transform="rotate(348.75)"></path></g><circle r="74" fill="#FFD21F"></circle></g>
+<g id="cloud"><path d="M-62 34 a26 26 0 0 1 6 -50 a34 34 0 0 1 62 -12 a26 26 0 0 1 44 14 a24 24 0 0 1 10 48z" fill="#ffffff"></path></g>
+<g id="yurt">
+<path d="M-158 -110 V-6 Q0 14 158 -6 V-110Z" fill="#FEF7E5"></path>
+<path d="M-158 -30 V-6 Q0 14 158 -6 V-30 Q0 -10 -158 -30Z" fill="#D92B26"></path>
+<path d="M-158 -22 Q0 -2 158 -22" stroke="#FFD21F" stroke-width="4" fill="none"></path>
+<g id="orn4" transform="translate(-98 -56) scale(.8)"><g transform="rotate(0)"><path d="M0 -12 C-9 -18 -7 -26 0 -34 C7 -26 9 -18 0 -12Z" fill="#D92B26"></path></g><g transform="rotate(90)"><path d="M0 -12 C-9 -18 -7 -26 0 -34 C7 -26 9 -18 0 -12Z" fill="#D92B26"></path></g><g transform="rotate(180)"><path d="M0 -12 C-9 -18 -7 -26 0 -34 C7 -26 9 -18 0 -12Z" fill="#D92B26"></path></g><g transform="rotate(270)"><path d="M0 -12 C-9 -18 -7 -26 0 -34 C7 -26 9 -18 0 -12Z" fill="#D92B26"></path></g><path d="M3 -13 C7 -25 21 -24 19.500 -15.500 C18.500 -10.500 12 -11.500 13.500 -16" stroke="#D92B26" stroke-width="4.600" fill="none" stroke-linecap="round"></path><g transform="scale(-1 1)"><path d="M3 -13 C7 -25 21 -24 19.500 -15.500 C18.500 -10.500 12 -11.500 13.500 -16" stroke="#D92B26" stroke-width="4.600" fill="none" stroke-linecap="round"></path></g><g transform="scale(1 -1)"><path d="M3 -13 C7 -25 21 -24 19.500 -15.500 C18.500 -10.500 12 -11.500 13.500 -16" stroke="#D92B26" stroke-width="4.600" fill="none" stroke-linecap="round"></path></g><g transform="scale(-1 -1)"><path d="M3 -13 C7 -25 21 -24 19.500 -15.500 C18.500 -10.500 12 -11.500 13.500 -16" stroke="#D92B26" stroke-width="4.600" fill="none" stroke-linecap="round"></path></g><path d="M0 -20 L20 0 L0 20 L-20 0Z" fill="#D92B26"></path><path d="M0 -8 L8 0 L0 8 L-8 0Z" fill="#FFD21F"></path></g><use href="#orn4" x="196"></use>
+<path d="M-158 -112 C-149.2 -153.8 -97.5 -185.7 -47 -218.1 H47 C97.5 -185.7 149.2 -153.8 158 -112 Q0 -92 -158 -112Z" fill="#FFFCF1"></path>
+<path d="M-37 -211.3 C-82 -186 -111 -150 -118 -107 M-14 -206.2 C-34 -178 -48 -146 -50 -102 M37 -211.3 C82 -186 111 -150 118 -107 M14 -206.2 C34 -178 48 -146 50 -102" stroke="#D92B26" stroke-width="6" fill="none"></path>
+<path d="M-158 -116 Q0 -96 158 -116 V-94 Q0 -74 -158 -94Z" fill="#D92B26"></path>
+<g fill="#FFD21F"><path d="M-140 -111.9 l9 9 -9 9 -9 -9z"></path><path d="M-112 -109.0 l9 9 -9 9 -9 -9z"></path><path d="M-84 -106.8 l9 9 -9 9 -9 -9z"></path><path d="M-56 -105.3 l9 9 -9 9 -9 -9z"></path><path d="M-28 -104.3 l9 9 -9 9 -9 -9z"></path><path d="M0 -104.0 l9 9 -9 9 -9 -9z"></path><path d="M28 -104.3 l9 9 -9 9 -9 -9z"></path><path d="M56 -105.3 l9 9 -9 9 -9 -9z"></path><path d="M84 -106.8 l9 9 -9 9 -9 -9z"></path><path d="M112 -109.0 l9 9 -9 9 -9 -9z"></path><path d="M140 -111.9 l9 9 -9 9 -9 -9z"></path></g>
+<path d="M-47 -218.1 C-42.4 -221 -37.9 -223.9 -33.3 -226.8 C-24.5 -232.6 -12.2 -235.5 0 -235.5 C12.2 -235.5 24.5 -232.6 33.3 -226.8 C37.9 -223.9 42.4 -221 47 -218.1 C44.5 -208.7 23.5 -203.5 0 -203.5 C-23.5 -203.5 -44.5 -208.7 -47 -218.1Z" fill="#D92B26"></path><path d="M-38.4 -222.2 C-36.5 -223.4 -34.6 -224.6 -32.7 -225.8 C-24 -231.5 -12 -234.3 0 -234.3 C12 -234.3 24 -231.5 32.7 -225.8 C34.6 -224.6 36.5 -223.4 38.4 -222.2 C36.9 -213.1 19.5 -208.5 0 -208.5 C-19.5 -208.5 -36.9 -213.1 -38.4 -222.2Z" fill="#A31A16"></path><g stroke="#FFD21F" stroke-width="3.600" fill="none" stroke-linecap="round"><path d="M-36.5 -222.6 C-35.1 -223.5 -33.7 -224.4 -32.4 -225.3 C-23.7 -230.9 -11.9 -233.7 0 -233.7 C11.9 -233.7 23.7 -230.9 32.4 -225.3 C33.7 -224.4 35.1 -223.5 36.5 -222.6"></path><path d="M-27.2 -214.6 Q0 -227.6 27.2 -214.6"></path><path d="M0 -208.2 V-233.7 M-15 -209.3 Q-15 -221.1 -12 -232.7 M15 -209.3 Q15 -221.1 12 -232.7"></path></g>
+<rect x="-38" y="-86" width="76" height="90" rx="3" fill="#8F1512"></rect><path d="M-32 -80 H-3 V2 H-32Z M3 -80 H32 V2 H3Z" fill="#E5322D"></path><path d="M-17.500 -64 l9 14 -9 14 -9 -14z M17.500 -64 l9 14 -9 14 -9 -14z M-17.500 -30 l9 12 -9 12 -9 -12z M17.500 -30 l9 12 -9 12 -9 -12z" fill="#FFD21F"></path>
+</g>
+<g id="tul1"><path d="M0 0 C 2 34 0 60 -2 118" stroke="#17733A" stroke-width="7" fill="none"></path><path d="M-2 112 C -44 88 -46 46 -38 26 C -22 50 -6 72 -2 112Z M-1 112 C 36 92 44 58 38 36 C 20 56 4 80 -1 112Z" fill="#17733A"></path><path d="M0 6 C -30 0 -36 -40 -27 -68 L -10 -48 L 0 -76 L 10 -48 L 27 -68 C 36 -40 30 0 0 6Z" fill="#E5322D"></path><path d="M0 6 C -16 -8 -14 -44 0 -76 C 14 -44 16 -8 0 6Z" fill="#FF5A47"></path></g>
+<g id="tul2"><path d="M0 0 C 2 34 0 60 -2 118" stroke="#17733A" stroke-width="7" fill="none"></path><path d="M-2 112 C -44 88 -46 46 -38 26 C -22 50 -6 72 -2 112Z M-1 112 C 36 92 44 58 38 36 C 20 56 4 80 -1 112Z" fill="#17733A"></path><path d="M0 6 C-40 0 -52 -30 -50 -56 C-34 -54 -22 -44 -16 -32 C-14 -50 -8 -62 0 -70 C8 -62 14 -50 16 -32 C22 -44 34 -54 50 -56 C52 -30 40 0 0 6Z" fill="#E5322D"></path><path d="M0 6 C-18 -6 -18 -32 0 -52 C18 -32 18 -6 0 6Z" fill="#FF5A47"></path><path d="M-5 -26 V-40 M5 -26 V-40 M0 -26 V-44" stroke="#FFD21F" stroke-width="4" stroke-linecap="round"></path></g>
+<g id="tul3"><path d="M0 0 C 2 34 0 60 -2 118" stroke="#17733A" stroke-width="7" fill="none"></path><path d="M-2 112 C -44 88 -46 46 -38 26 C -22 50 -6 72 -2 112Z M-1 112 C 36 92 44 58 38 36 C 20 56 4 80 -1 112Z" fill="#17733A"></path><path d="M0 6 C-20 0 -22 -34 0 -62 C22 -34 20 0 0 6Z" fill="#FF5A47"></path><path d="M0 6 C-20 0 -22 -34 0 -62 C-6 -36 -6 -12 0 6Z" fill="#E5322D"></path></g>
+<g id="lock"><path d="M-13 -20 V-34 C-13 -53 13 -53 13 -34 V-20" stroke="#5B6770" stroke-width="7" fill="none"></path><rect x="-23" y="-23" width="46" height="38" rx="8" fill="#FFB800"></rect><path d="M-23 3 H23 V7 C23 12 20 15 15 15 H-15 C-20 15 -23 12 -23 7Z" fill="#E59A00"></path><circle cy="-7" r="5.500" fill="#0B2A3C"></circle><path d="M-2.500 -5 H2.500 L4 6 H-4Z" fill="#0B2A3C"></path></g>
+<g id="key"><path d="M0 -14 V-66" stroke="#FFB800" stroke-width="8" stroke-linecap="round"></path><path d="M2 -64 H17 M2 -50 H13" stroke="#FFB800" stroke-width="8" stroke-linecap="round"></path><circle r="15" stroke="#FFB800" stroke-width="8" fill="none"></circle><path d="M-10 -9 A13 13 0 0 1 -1 -14" stroke="#FFE08A" stroke-width="3.500" fill="none" stroke-linecap="round"></path></g>
+<g id="dish"><path d="M-14 10 L-18 80" stroke="#5E6C74" stroke-width="7" fill="none" stroke-linecap="round"></path><g transform="rotate(-45)"><rect x="-29" y="-9" width="12" height="18" rx="3" fill="#5E6C74"></rect><path d="M4 -43 C-30 -30 -30 30 4 43Z" fill="#98A6AE"></path><path d="M4 -43 C-30 -30 -30 30 4 43 C-20 28 -20 -28 4 -43Z" fill="#76858E"></path><path d="M4 -43 V43" stroke="#D3DCE1" stroke-width="4.500" stroke-linecap="round"></path><path d="M4 38 L32 3 M4 -38 L32 -3" stroke="#98A6AE" stroke-width="3" stroke-linecap="round"></path><rect x="28" y="-6" width="12" height="12" rx="3" fill="#76858E"></rect></g></g><g id="guestF">
+<path d="M-34 -186 C-50 -186 -54 -170 -52 -120 C-52 -104 -44 -98 -30 -98 H30 C44 -98 52 -104 52 -120 C54 -170 50 -186 34 -186Z" fill="#2E8B57"></path><path d="M-50 -132 H-38 M38 -132 H50" stroke="#1F6B41" stroke-width="7"></path><rect x="-44" y="-204" width="88" height="17" rx="8" fill="#FF8A3D"></rect>
+<path d="M-12 -92 L-20 -14 M12 -92 L22 -18" stroke="#F6CFB0" stroke-width="17" stroke-linecap="round"></path><path d="M-28 -24 H-11 M14 -26 H31" stroke="#ffffff" stroke-width="9"></path><path d="M-10 -16 C-10 -2 -14 0 -22 0 H-42 C-44 -10 -32 -14 -28 -20 H-11Z M32 -20 C33 -6 30 -4 24 -4 H4 C2 -13 12 -16 15 -22 H31Z" fill="#E5322D"></path>
+<path d="M-28 -120 H28 L33 -62 H5 L0 -88 L-5 -62 H-33Z" fill="#C9A15F"></path>
+<path d="M28 -172 C46 -162 50 -146 34 -134" stroke="#FFD21F" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><path d="M36 -132 L18 -132" stroke="#F6CFB0" stroke-width="12" stroke-linecap="round"></path>
+<path d="M-30 -182 Q0 -192 30 -182 L28 -114 H-28Z" fill="#FFD21F"></path><path d="M-29 -160 H29 M-28 -140 H28" stroke="#ffffff" stroke-width="7"></path><path d="M-22 -184 V-116 M22 -184 V-116" stroke="#1F6B41" stroke-width="7"></path>
+<path d="M-13 -186 L-6 -152 M13 -186 L6 -152" stroke="#231A1E" stroke-width="3"></path><rect x="-15" y="-154" width="30" height="20" rx="4" fill="#3B4650"></rect><rect x="-5" y="-159" width="10" height="7" rx="2" fill="#3B4650"></rect><circle cy="-144" r="7" fill="#BFE9F8" stroke="#ffffff" stroke-width="2"></circle>
+<path d="M-28 -172 C-46 -174 -58 -186 -62 -204" stroke="#FFD21F" stroke-width="20" fill="none" stroke-linecap="round"></path><path d="M-61 -203 L-65 -220" stroke="#F6CFB0" stroke-width="12" stroke-linecap="round"></path><g transform="translate(-66 -226) rotate(0)"><rect x="-10.500" y="-12" width="21" height="24" rx="8" fill="#F6CFB0"></rect><path d="M-9.500 -5.500 H5 M-10 0.500 H5 M-9.500 6.500 H5" stroke="#8A3414" stroke-opacity=".38" stroke-width="1.700" stroke-linecap="round"></path><path d="M8 6 C10 0 9 -5 5 -8" stroke="#F6CFB0" stroke-width="7" stroke-linecap="round" fill="none"></path><path d="M4.500 7 C6.500 1 5.500 -3 1.500 -6.500" stroke="#8A3414" stroke-opacity=".38" stroke-width="1.700" stroke-linecap="round" fill="none"></path></g>
+<rect x="-9" y="-202" width="18" height="18" fill="#E8B794"></rect><circle cx="-28" cy="-218" r="6" fill="#F6CFB0"></circle><circle cx="28" cy="-218" r="6" fill="#F6CFB0"></circle>
+<path d="M-27 -234 H27 V-218 C27 -200 14 -190 0 -190 C-14 -190 -27 -200 -27 -218Z" fill="#F6CFB0"></path><path d="M-28 -222 C-24 -212 -14 -212 -8 -212 Q0 -216 8 -212 C14 -212 24 -212 28 -222 C30 -198 16 -184 0 -184 C-16 -184 -30 -198 -28 -222Z" fill="#E07A2F"></path><path d="M-28 -236 V-220 H-23 V-236Z M28 -236 V-220 H23 V-236Z" fill="#E07A2F"></path>
+<path d="M-24 -230 C-22 -254 22 -254 24 -230Z" fill="#F6CFB0"></path><path d="M-8 -205 Q0 -196 8 -205Z" fill="#ffffff"></path><circle cx="-10" cy="-221" r="8" fill="#ffffff" fill-opacity=".55" stroke="#1C5FA8" stroke-width="2.500"></circle><circle cx="10" cy="-221" r="8" fill="#ffffff" fill-opacity=".55" stroke="#1C5FA8" stroke-width="2.500"></circle><path d="M-2 -221 H2" stroke="#1C5FA8" stroke-width="2.500"></path><circle cx="-10" cy="-221" r="4.200" fill="#1F9D55"></circle><circle cx="-10" cy="-221" r="1.800" fill="#15100F"></circle><circle cx="10" cy="-221" r="4.200" fill="#1F9D55"></circle><circle cx="10" cy="-221" r="1.800" fill="#15100F"></circle>
+<circle cx="-29" cy="-228" r="7" fill="#E07A2F"></circle><circle cx="-31" cy="-238" r="8" fill="#E07A2F"></circle><circle cx="-25" cy="-248" r="9" fill="#E07A2F"></circle><circle cx="-14" cy="-255" r="9.5" fill="#E07A2F"></circle><circle cx="0" cy="-258" r="10" fill="#E07A2F"></circle><circle cx="14" cy="-255" r="9.5" fill="#E07A2F"></circle><circle cx="25" cy="-248" r="9" fill="#E07A2F"></circle><circle cx="31" cy="-238" r="8" fill="#E07A2F"></circle><circle cx="29" cy="-228" r="7" fill="#E07A2F"></circle><circle cx="-19" cy="-240" r="7" fill="#E07A2F"></circle><circle cx="-7" cy="-243" r="7.5" fill="#E07A2F"></circle><circle cx="6" cy="-243" r="7.5" fill="#E07A2F"></circle><circle cx="18" cy="-240" r="7" fill="#E07A2F"></circle><circle cx="-8" cy="-250" r="9" fill="#E07A2F"></circle><circle cx="9" cy="-250" r="9" fill="#E07A2F"></circle><path d="M-27 -245 a4 4 0 1 1 5 3" stroke="#BF5F1C" stroke-width="2" fill="none" stroke-linecap="round"></path><path d="M-14 -252 a4 4 0 1 1 5 3" stroke="#BF5F1C" stroke-width="2" fill="none" stroke-linecap="round"></path><path d="M0 -254 a4 4 0 1 1 5 3" stroke="#BF5F1C" stroke-width="2" fill="none" stroke-linecap="round"></path><path d="M13 -250 a4 4 0 1 1 5 3" stroke="#BF5F1C" stroke-width="2" fill="none" stroke-linecap="round"></path><path d="M23 -240 a4 4 0 1 1 5 3" stroke="#BF5F1C" stroke-width="2" fill="none" stroke-linecap="round"></path><path d="M-17 -241 a4 4 0 1 1 5 3" stroke="#BF5F1C" stroke-width="2" fill="none" stroke-linecap="round"></path><path d="M-3 -244 a4 4 0 1 1 5 3" stroke="#BF5F1C" stroke-width="2" fill="none" stroke-linecap="round"></path><path d="M10 -241 a4 4 0 1 1 5 3" stroke="#BF5F1C" stroke-width="2" fill="none" stroke-linecap="round"></path><path d="M-18 -232 q6 -3 12 -1 M6 -233 q6 -2 12 1" stroke="#BF5F1C" stroke-width="2.600" fill="none" stroke-linecap="round"></path>
+</g><g id="guestruF">
+<path d="M-34 -186 C-50 -186 -54 -170 -52 -120 C-52 -104 -44 -98 -30 -98 H30 C44 -98 52 -104 52 -120 C54 -170 50 -186 34 -186Z" fill="#E8663C"></path><path d="M-50 -132 H-38 M38 -132 H50" stroke="#B8431F" stroke-width="7"></path><rect x="-44" y="-204" width="88" height="17" rx="8" fill="#7C5CC4"></rect>
+<path d="M-12 -92 L-20 -14 M12 -92 L22 -18" stroke="#F8D3B6" stroke-width="17" stroke-linecap="round"></path><path d="M-28 -24 H-11 M14 -26 H31" stroke="#ffffff" stroke-width="9"></path><path d="M-10 -16 C-10 -2 -14 0 -22 0 H-42 C-44 -10 -32 -14 -28 -20 H-11Z M32 -20 C33 -6 30 -4 24 -4 H4 C2 -13 12 -16 15 -22 H31Z" fill="#8A3414"></path>
+<path d="M-28 -120 H28 L33 -62 H5 L0 -88 L-5 -62 H-33Z" fill="#3E6FA8"></path>
+<path d="M28 -172 C46 -162 50 -146 34 -134" stroke="#19B5A5" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><path d="M36 -132 L18 -132" stroke="#F8D3B6" stroke-width="12" stroke-linecap="round"></path>
+<path d="M-30 -182 Q0 -192 30 -182 L28 -114 H-28Z" fill="#19B5A5"></path><path d="M-29 -160 H29 M-28 -140 H28" stroke="#ffffff" stroke-width="7"></path><path d="M-22 -184 V-116 M22 -184 V-116" stroke="#B8431F" stroke-width="7"></path>
+<path d="M-13 -186 L-6 -152 M13 -186 L6 -152" stroke="#231A1E" stroke-width="3"></path><rect x="-15" y="-154" width="30" height="20" rx="4" fill="#3B4650"></rect><rect x="-5" y="-159" width="10" height="7" rx="2" fill="#3B4650"></rect><circle cy="-144" r="7" fill="#BFE9F8" stroke="#ffffff" stroke-width="2"></circle>
+<path d="M-28 -172 C-46 -174 -58 -186 -62 -204" stroke="#19B5A5" stroke-width="20" fill="none" stroke-linecap="round"></path><path d="M-61 -203 L-65 -220" stroke="#F8D3B6" stroke-width="12" stroke-linecap="round"></path><g transform="translate(-66 -226) rotate(0)"><rect x="-10.500" y="-12" width="21" height="24" rx="8" fill="#F8D3B6"></rect><path d="M-9.500 -5.500 H5 M-10 0.500 H5 M-9.500 6.500 H5" stroke="#8A3414" stroke-opacity=".38" stroke-width="1.700" stroke-linecap="round"></path><path d="M8 6 C10 0 9 -5 5 -8" stroke="#F8D3B6" stroke-width="7" stroke-linecap="round" fill="none"></path><path d="M4.500 7 C6.500 1 5.500 -3 1.500 -6.500" stroke="#8A3414" stroke-opacity=".38" stroke-width="1.700" stroke-linecap="round" fill="none"></path></g>
+<rect x="-9" y="-202" width="18" height="18" fill="#E8B794"></rect><circle cx="-28" cy="-218" r="6" fill="#F8D3B6"></circle><circle cx="28" cy="-218" r="6" fill="#F8D3B6"></circle>
+<path d="M-25 -236 C-42 -228 -28 -214 -36 -204 C-45 -194 -27 -186 -35 -174 C-42 -164 -28 -158 -33 -148" stroke="#F2B84B" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><path d="M-30 -226 C-38 -218 -29 -210 -36 -200 C-42 -192 -30 -184 -36 -172 C-40 -164 -31 -158 -34 -150" stroke="#D9982B" stroke-width="2.200" fill="none" stroke-linecap="round"></path><path d="M25 -236 C42 -228 28 -214 36 -204 C45 -194 27 -186 35 -174 C42 -164 28 -158 33 -148" stroke="#F2B84B" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><path d="M30 -226 C38 -218 29 -210 36 -200 C42 -192 30 -184 36 -172 C40 -164 31 -158 34 -150" stroke="#D9982B" stroke-width="2.200" fill="none" stroke-linecap="round"></path><path d="M-27 -226 C-27 -258 27 -258 27 -226 V-218 C27 -200 14 -190 0 -190 C-14 -190 -27 -200 -27 -218Z" fill="#F8D3B6"></path><circle cx="-10" cy="-218" r="5" fill="#ffffff"></circle><circle cx="-10" cy="-218" r="3.900" fill="#2B7FD6"></circle><circle cx="-10" cy="-218" r="1.700" fill="#15100F"></circle><circle cx="10" cy="-218" r="5" fill="#ffffff"></circle><circle cx="10" cy="-218" r="3.900" fill="#2B7FD6"></circle><circle cx="10" cy="-218" r="1.700" fill="#15100F"></circle><path d="M-16 -227.500 q5 -4 11 -1 M5 -228.500 q6 -3 11 1" stroke="#B9822B" stroke-width="2.500" fill="none" stroke-linecap="round"></path><path d="M-9 -206 Q0 -196 9 -206Z" fill="#ffffff" stroke="#B4302A" stroke-width="2.500" stroke-linejoin="round"></path><circle cx="-18" cy="-209" r="4.500" fill="#F09A86"></circle><circle cx="18" cy="-209" r="4.500" fill="#F09A86"></circle><path d="M-31 -210 C-38 -236 -28 -262 2 -262 C30 -262 39 -236 31 -210 C28 -222 20 -232 -7 -245 C-12 -234 -24 -226 -31 -210Z" fill="#F2B84B"></path><path d="M-7 -245 C-5 -252 0 -256 6 -258" stroke="#D9982B" stroke-width="2.200" fill="none" stroke-linecap="round"></path>
+</g><g id="guestjpF">
+<path d="M-34 -186 C-50 -186 -54 -170 -52 -120 C-52 -104 -44 -98 -30 -98 H30 C44 -98 52 -104 52 -120 C54 -170 50 -186 34 -186Z" fill="#2F5FA8"></path><path d="M-50 -132 H-38 M38 -132 H50" stroke="#1E3F73" stroke-width="7"></path><rect x="-44" y="-204" width="88" height="17" rx="8" fill="#F4D35E"></rect>
+<path d="M-12 -92 L-20 -14 M12 -92 L22 -18" stroke="#F3C79F" stroke-width="17" stroke-linecap="round"></path><path d="M-28 -24 H-11 M14 -26 H31" stroke="#ffffff" stroke-width="9"></path><path d="M-10 -16 C-10 -2 -14 0 -22 0 H-42 C-44 -10 -32 -14 -28 -20 H-11Z M32 -20 C33 -6 30 -4 24 -4 H4 C2 -13 12 -16 15 -22 H31Z" fill="#F4F7FA"></path>
+<path d="M-28 -120 H28 L33 -62 H5 L0 -88 L-5 -62 H-33Z" fill="#5B6770"></path>
+<path d="M28 -172 C46 -162 50 -146 34 -134" stroke="#F06A4E" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><path d="M36 -132 L18 -132" stroke="#F3C79F" stroke-width="12" stroke-linecap="round"></path>
+<path d="M-30 -182 Q0 -192 30 -182 L28 -114 H-28Z" fill="#F06A4E"></path><path d="M-29 -160 H29 M-28 -140 H28" stroke="#ffffff" stroke-width="7"></path><path d="M-22 -184 V-116 M22 -184 V-116" stroke="#1E3F73" stroke-width="7"></path>
+<path d="M-13 -186 L-6 -152 M13 -186 L6 -152" stroke="#231A1E" stroke-width="3"></path><rect x="-15" y="-154" width="30" height="20" rx="4" fill="#3B4650"></rect><rect x="-5" y="-159" width="10" height="7" rx="2" fill="#3B4650"></rect><circle cy="-144" r="7" fill="#BFE9F8" stroke="#ffffff" stroke-width="2"></circle>
+<path d="M-28 -172 C-46 -174 -58 -186 -62 -204" stroke="#F06A4E" stroke-width="20" fill="none" stroke-linecap="round"></path><path d="M-61 -203 L-65 -220" stroke="#F3C79F" stroke-width="12" stroke-linecap="round"></path><g transform="translate(-66 -226) rotate(0)"><rect x="-10.500" y="-12" width="21" height="24" rx="8" fill="#F3C79F"></rect><path d="M-9.500 -5.500 H5 M-10 0.500 H5 M-9.500 6.500 H5" stroke="#8A3414" stroke-opacity=".38" stroke-width="1.700" stroke-linecap="round"></path><path d="M8 6 C10 0 9 -5 5 -8" stroke="#F3C79F" stroke-width="7" stroke-linecap="round" fill="none"></path><path d="M4.500 7 C6.500 1 5.500 -3 1.500 -6.500" stroke="#8A3414" stroke-opacity=".38" stroke-width="1.700" stroke-linecap="round" fill="none"></path></g>
+<rect x="-9" y="-202" width="18" height="18" fill="#DDAA80"></rect><circle cx="-28" cy="-218" r="6" fill="#F3C79F"></circle><circle cx="28" cy="-218" r="6" fill="#F3C79F"></circle>
+<path d="M-27 -226 C-27 -258 27 -258 27 -226 V-218 C27 -200 14 -190 0 -190 C-14 -190 -27 -200 -27 -218Z" fill="#F3C79F"></path><circle cx="-10" cy="-218" r="3.600" fill="#15100F"></circle><circle cx="10" cy="-218" r="3.600" fill="#15100F"></circle><path d="M-16 -227.500 q5 -4 11 -1 M5 -228.500 q6 -3 11 1" stroke="#1B1517" stroke-width="2.500" fill="none" stroke-linecap="round"></path><path d="M-9 -206 Q0 -196 9 -206Z" fill="#ffffff" stroke="#B4302A" stroke-width="2.500" stroke-linejoin="round"></path><circle cx="-18" cy="-209" r="4.500" fill="#F09A86"></circle><circle cx="18" cy="-209" r="4.500" fill="#F09A86"></circle><path d="M-30 -210 C-35 -228 -34 -250 -18 -258 C-10 -268 14 -268 20 -259 C35 -252 35 -228 30 -210 L26 -224 L21 -233 L13 -227 L6 -236 L-3 -227 L-12 -235 L-20 -226 L-26 -223Z" fill="#1B1517"></path><path d="M-10 -256 C-3 -261 7 -261 14 -256" stroke="#5A4A4E" stroke-width="2.500" fill="none" stroke-linecap="round"></path>
+</g></defs></svg>
+<section class="hero" style="position: relative; overflow: hidden">
+<div class="wrap" style="position: relative; z-index: 2; padding-top: 44px; pointer-events: none">
+<div style="max-width: 640px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
+<h1 style="margin: 0; font-weight: 900; font-size: clamp(33px, 4.4vw, 58px); line-height: 1.1; letter-spacing: -0.02em"><span data-t="h1">Конфиденциальность</span><br><span class="hl" data-t="h2">без слежки</span></h1>
+<p style="margin: 0; font-size: 20px; line-height: 1.45; font-weight: 500; max-width: 440px" data-t="lead">Расширение не собирает данные о вас. Текст, который вы читаете, остаётся в вашем браузере.</p>
+</div>
+</div>
+<div class="stage" style="--h: 500; --ph: 250"><svg class="wide" viewBox="0 0 1440 500" aria-hidden="true"><use href="#sun" transform="translate(850 128) scale(0.6)"></use><use href="#cloud" transform="translate(1320 104) scale(0.8)"></use><use href="#cloud" transform="translate(1580 170) scale(1)"></use><use href="#cloud" transform="translate(-150 160) scale(0.9)"></use>
+<path d="M-900 420 L-500 330 L-200 410 L60 360 L300 410 L560 330 L700 262 L830 340 L960 250 L1120 350 L1260 300 L1440 370 L1700 290 L2300 400 V500 H-900Z" fill="#1A8DBB"></path>
+<path d="M960 250 L908 288 L930 284 L946 302 L964 284 L984 300 L1008 280Z M700 262 L658 283 L680 282 L696 296 L712 280 L734 282Z" fill="#ffffff"></path>
+<use href="#mars" transform="translate(250 424) scale(0.62)"></use><path d="M-900 440 C-400 390 -100 430 200 410 S700 380 900 392 S1300 380 1500 400 S2000 390 2300 410 V600 H-900Z" fill="#74C45C"></path>
+<path d="M-900 470 C-400 430 0 460 300 446 S900 408 1200 426 S1900 420 2300 450 V600 H-900Z" fill="#A4D94A"></path>
+<ellipse cx="452" cy="462" rx="56" ry="6" fill="#8CC238"></ellipse><use href="#saiga" transform="translate(452 461) scale(0.84)"></use><ellipse cx="318" cy="452" rx="42" ry="5" fill="#8CC238"></ellipse><use href="#saiga" transform="translate(318 451) scale(0.62)"></use><ellipse cx="930" cy="462" rx="180" ry="17" fill="#8CC238"></ellipse><use href="#dish" transform="translate(1090 342) scale(1.25)"></use><use href="#yurt" transform="translate(930 458) scale(0.92)"></use><use href="#lock" transform="translate(930 426.72) scale(0.92)"></use>
+<ellipse cx="1240" cy="486" rx="64" ry="7" fill="#8CC238"></ellipse><g data-guest="en" style="display: none"><g transform="translate(1240 486)"><use href="#key" transform="translate(-66 -226) rotate(-14)"></use><use href="#guestF"></use></g></g><g data-guest="ru"><g transform="translate(1240 486)"><use href="#key" transform="translate(-66 -226) rotate(-14)"></use><use href="#guestruF"></use></g></g><g data-guest="jp" style="display: none"><g transform="translate(1240 486)"><use href="#key" transform="translate(-66 -226) rotate(-14)"></use><use href="#guestjpF"></use></g></g>
+<use href="#tul2" transform="translate(1388 428) scale(0.72)"></use><use href="#tul3" transform="translate(1346 440) scale(0.62)"></use><use href="#tul1" transform="translate(1434 436) scale(0.76)"></use><use href="#tul2" transform="translate(1520 430) scale(0.8)"></use></svg><svg class="narrow" viewBox="0 0 390 250" aria-hidden="true"><use href="#cloud" transform="translate(60 34) scale(0.42)"></use>
+<path d="M0 150 L70 96 L130 140 L210 80 L290 140 L340 112 L390 140 V200 H0Z" fill="#1A8DBB"></path><path d="M210 80 L184 100 L196 98 L206 108 L216 98 L228 106 L238 101Z" fill="#ffffff"></path>
+<path d="M0 156 C120 140 260 146 390 154 V250 H0Z" fill="#74C45C"></path><path d="M0 178 C120 166 260 168 390 180 V250 H0Z" fill="#A4D94A"></path>
+<ellipse cx="138" cy="224" rx="118" ry="11" fill="#8CC238"></ellipse><use href="#dish" transform="translate(240 146) scale(0.8)"></use><use href="#yurt" transform="translate(138 222) scale(0.6)"></use><use href="#lock" transform="translate(138 201.6) scale(0.6)"></use>
+<ellipse cx="318" cy="234" rx="42" ry="5" fill="#8CC238"></ellipse><g data-guest="en" style="display: none"><g transform="translate(318 234) scale(.62)"><use href="#key" transform="translate(-66 -226) rotate(-14)"></use><use href="#guestF"></use></g></g><g data-guest="ru"><g transform="translate(318 234) scale(.62)"><use href="#key" transform="translate(-66 -226) rotate(-14)"></use><use href="#guestruF"></use></g></g><g data-guest="jp" style="display: none"><g transform="translate(318 234) scale(.62)"><use href="#key" transform="translate(-66 -226) rotate(-14)"></use><use href="#guestjpF"></use></g></g></svg>
+<button class="at wd label  wideonly" lang="kk" style="--x: 930; --y: 300; --px: 0; --py: 0">киіз үй<span class="pop "><span class="popw" lang="kk">киіз үй</span><span class="rows" data-rows="yurt"><span class="row"><span class="tag n">СУЩ</span><span>юрта</span></span></span></span></button><button class="at wd label  wideonly" lang="kk" style="--x: 566; --y: 440; --px: 0; --py: 0">киік<span class="pop "><span class="popw" lang="kk">киік</span><span class="rows" data-rows="kiik"><span class="row"><span class="tag n">СУЩ</span><span>сайгак; антилопа</span></span></span></span></button><button class="at wd label " lang="kk" style="--x: 930; --y: 478; --px: 138; --py: 236">құлып<span class="pop "><span class="popw" lang="kk">құлып</span><span class="rows" data-rows="qulyp"><span class="row"><span class="tag n">СУЩ</span><span>замок</span></span></span></span></button><button class="at wd label " lang="kk" style="--x: 1140; --y: 160; --px: 264; --py: 32">кілт<span class="pop down"><span class="popw" lang="kk">кілт</span><span class="rows" data-rows="kilt"><span class="row"><span class="tag n">СУЩ</span><span>ключ; гаечный ключ</span></span><span class="row"><span class="tag o">НАР</span><span>резко; вдруг</span></span></span></span></button>
+</div>
+</section>
+<svg aria-hidden="true" style="display: block; width: 100%; height: 34px"><defs><pattern id="baskur" width="48" height="34" patternUnits="userSpaceOnUse"><rect width="48" height="34" fill="#E1302A"></rect><rect y="0" width="48" height="4" fill="#FFD21F"></rect><rect y="30" width="48" height="4" fill="#FFD21F"></rect><path d="M24 7 L35 17 L24 27 L13 17Z" fill="#FFD21F"></path><path d="M24 12.500 L29 17 L24 21.500 L19 17Z" fill="#E1302A"></path><path d="M0 11 L6 17 L0 23Z M48 11 L42 17 L48 23Z" fill="#FFFCF1"></path></pattern></defs><rect width="100%" height="34" fill="url(#baskur)"></rect></svg>
+<main>
+<section style="background: #EAF6FA; padding: 56px 0 64px"><div class="wrap"><h2 style="margin: 0 0 24px; font-weight: 900; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -0.02em" data-t="t1">Расширение</h2>
+<div class="grid"><article class="card"><div class="ch"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style="flex: none; display: block"><rect width="64" height="64" rx="18" fill="#2FBFE3"></rect><rect x="11" y="17" width="42" height="7" rx="3.500" fill="#ffffff"></rect><rect x="11" y="29" width="25" height="9" rx="3" fill="#FFD21F"></rect><rect x="40" y="30" width="13" height="7" rx="3.500" fill="#ffffff"></rect><path d="M27 33 L45 46 L38 47 L42 55 L38 56.500 L34 48.500 L28 53Z" fill="#ffffff" stroke="#0B2A3C" stroke-width="2.500" stroke-linejoin="round"></path></svg><h3 style="margin: 0; font-weight: 700; font-size: 22px; line-height: 1.2" data-t="a">Что оно читает</h3></div><p style="margin: 0; font-size: 17px; line-height: 1.5" data-t="a1">Чтобы показать перевод, расширение читает текст рядом с курсором и ищет слово в словаре, который лежит внутри самого расширения. Этот текст не сохраняется и никуда не отправляется.</p><p style="margin: 0; font-size: 17px; line-height: 1.5" data-t="a2">Расширение не собирает личные данные, историю посещений и статистику.</p><div class="demo" aria-hidden="true"><i style="width: 34%"></i><i style="width: 22%"></i><i style="width: 26%"></i><i style="width: 18%"></i><b lang="kk">қазақша<svg width="26" height="31" viewBox="0 0 40 48"><path d="M4 3 L36 27 L22 29 L30 44 L23 47 L15 32 L5 41Z" fill="#ffffff" stroke="#0B2A3C" stroke-width="3.500" stroke-linejoin="round"></path></svg></b><i style="width: 30%"></i><i style="width: 40%"></i><i style="width: 24%"></i></div></article><article class="card"><div class="ch"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style="flex: none; display: block"><rect width="64" height="64" rx="18" fill="#FFD21F"></rect><path d="M14 22 H50 M14 42 H50" stroke="#ffffff" stroke-width="7" stroke-linecap="round"></path><circle cx="40" cy="22" r="8" fill="#E1302A"></circle><circle cx="24" cy="42" r="8" fill="#E1302A"></circle></svg><h3 style="margin: 0; font-weight: 700; font-size: 22px; line-height: 1.2" data-t="b">Что оно хранит</h3></div><p style="margin: 0; font-size: 17px; line-height: 1.5" data-t="b1">Только ваши настройки. Они остаются в вашем браузере:</p><ul class="list"><li data-t="bl0">на какой язык переводить и на каком языке показывать меню;</li><li data-t="bl1">где появляется окно с переводом: рядом с курсором или в углу экрана;</li><li data-t="bl2">когда оно появляется: сразу при наведении или только пока вы держите клавишу Ctrl;</li><li data-t="bl3">показывать ли, из каких окончаний состоит слово;</li><li data-t="bl4">включено ли расширение.</li></ul></article><article class="card"><div class="ch"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style="flex: none; display: block"><rect width="64" height="64" rx="18" fill="#1C5FA8"></rect><rect x="9" y="16" width="46" height="32" rx="8" fill="#ffffff"></rect><rect x="9" y="40" width="46" height="10" rx="5" fill="#8FD6F2"></rect><text x="32" y="36" text-anchor="middle" font-family="Onest, sans-serif" font-weight="700" font-size="16" fill="#0B2A3C">Ctrl</text></svg><h3 style="margin: 0; font-weight: 700; font-size: 22px; line-height: 1.2" data-t="k">Следит ли оно за клавиатурой</h3></div><p style="margin: 0; font-size: 17px; line-height: 1.5" data-t="k1">Нет. Расширение проверяет только, нажата ли клавиша Ctrl (на Mac также Cmd), и лишь для одного: если вы сами выбрали в настройках показ перевода по Ctrl.</p><p style="margin: 0; font-size: 17px; line-height: 1.5" data-t="k2">То, что вы печатаете, оно не записывает и никуда не передаёт.</p></article><article class="card"><div class="ch"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style="flex: none; display: block"><rect width="64" height="64" rx="18" fill="#0F6A95"></rect><circle cx="32" cy="32" r="20" fill="#2FBFE3"></circle><path d="M20 17 C28 14 34 20 30 26 C26 31 18 28 13 34 C11 26 14 20 20 17Z M36 33 C44 29 51 33 51 38 C48 46 42 51 36 52 C38 46 32 40 36 33Z" fill="#A4D94A"></path></svg><h3 style="margin: 0; font-weight: 700; font-size: 22px; line-height: 1.2" data-t="e">Почему работает на всех сайтах</h3></div><p style="margin: 0; font-size: 17px; line-height: 1.5" data-t="e1">Казахское слово может встретиться на любой странице. Кроме этого, расширению нужно только разрешение хранить настройки.</p></article></div></div></section>
+<section style="background: #A4D94A; position: relative; padding: 56px 0 120px"><svg aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: -1px; width: 100%; height: 80px; display: block"><path d="M0 40 C260 -10 520 10 760 40 S1240 70 1440 20 V80 H0Z" fill="#35A852"></path></svg>
+<div class="wrap" style="position: relative"><h2 style="margin: 0 0 24px; font-weight: 900; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.1; letter-spacing: -0.02em" data-t="t2">Сайт и форма</h2>
+<div class="grid"><article class="card big"><div class="ch"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style="flex: none; display: block"><rect width="64" height="64" rx="18" fill="#E1302A"></rect><rect x="11" y="18" width="42" height="30" rx="5" fill="#ffffff"></rect><path d="M13 21 L32 37 L51 21" stroke="#0B2A3C" stroke-width="3.500" fill="none" stroke-linejoin="round" stroke-linecap="round"></path></svg><h3 style="margin: 0; font-weight: 700; font-size: 22px; line-height: 1.2" data-t="f">Что приходит через форму</h3></div><p style="margin: 0; font-size: 17px; line-height: 1.5" data-t="f1">Если вы отправляете слово или отзыв, мы получаем то, что вы написали, и язык страницы. Если вы приложили скриншот, мы получаем и его. Адрес почты указывать необязательно, он нужен только для ответа.</p><p class="last" data-t="f2">Форма работает через сервисы Google. Мы не продаём эти данные и не передаём их для рекламы.</p></article><article class="card"><div class="ch"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style="flex: none; display: block"><rect width="64" height="64" rx="18" fill="#1C5FA8"></rect><path d="M13 16 C20 13 27 14 32 18 C37 14 44 13 51 16 V46 C44 43 37 44 32 48 C27 44 20 43 13 46Z" fill="#ffffff"></path><path d="M32 18 V48" stroke="#1C5FA8" stroke-width="3"></path><path d="M38 30 L42.500 35 L50 25" stroke="#35A852" stroke-width="4.500" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><path d="M18 25 H27 M18 33 H25" stroke="#BFE3EF" stroke-width="4" stroke-linecap="round"></path></svg><h3 style="margin: 0; font-weight: 700; font-size: 22px; line-height: 1.2" data-t="g">Что происходит с присланным словом</h3></div><p style="margin: 0; font-size: 17px; line-height: 1.5" data-t="g1">Автоматически в словарь ничего не попадает. Присланные слова мы разбираем и подходящие включаем в следующие версии.</p><p style="margin: 0; font-size: 17px; line-height: 1.5"><span data-t="g2">По вопросам о ваших данных пишите:</span> <a href="mailto:support@qazrikai.com" style="font-weight: 700; white-space: nowrap">support@qazrikai.com</a></p></article><article class="card"><div class="ch"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style="flex: none; display: block"><rect width="64" height="64" rx="18" fill="#35A852"></rect><rect x="10" y="15" width="44" height="34" rx="6" fill="#ffffff"></rect><path d="M10 25 V21 C10 17 12 15 16 15 H48 C52 15 54 17 54 21 V25Z" fill="#0B2A3C"></path><circle cx="17" cy="20" r="2" fill="#E1302A"></circle><circle cx="24" cy="20" r="2" fill="#FFD21F"></circle><path d="M18 43 L24 30 L30 43 M20.500 39 H27.500" stroke="#E1302A" stroke-width="3.500" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><path d="M36 33 H47 M36 41 H44" stroke="#8FD6F2" stroke-width="4" stroke-linecap="round"></path></svg><h3 style="margin: 0; font-weight: 700; font-size: 22px; line-height: 1.2" data-t="s">Что делает сам сайт</h3></div><p style="margin: 0; font-size: 17px; line-height: 1.5" data-t="s1">Запоминает в вашем браузере выбранный язык. Шрифты загружаются с серверов Google.</p></article></div>
+<p style="margin: 28px 0 0; font-size: 16px; line-height: 1.5; font-weight: 500; max-width: 760px" data-t="cw">Использование данных соответствует правилам Chrome Web Store о данных пользователей (User Data Policy), включая требования Limited Use.</p>
+</div></section>
+</main>
+<footer class="foot" style="background: #0B2A3C; color: #ffffff; position: relative; z-index: 2">
+<div style="max-width: 1200px; margin: 0 auto; padding: 30px 20px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px 32px; font-size: 16px; font-weight: 500">
+<div style="display: flex; flex-wrap: wrap; gap: 14px 28px">
+<a href="/news" style="text-decoration: none" data-t="c.news">Что нового?</a>
+<a href="/qa" style="text-decoration: none" data-t="c.qa">Вопросы и ответы</a>
+<a href="/suggest" style="text-decoration: none" data-t="c.nav2">Предложить слово</a>
+<a href="/privacy" style="text-decoration: none" data-t="c.priv">Конфиденциальность</a>
+<a href="mailto:support@qazrikai.com" style="text-decoration: none" data-t="c.mail">Написать нам</a>
+<a href="https://www.buymeacoffee.com/qazrikai" style="text-decoration: none" data-t="c.thanks">☕ Сказать спасибо</a>
+</div>
+<div style="color: #B9CBD5; font-weight: 400">© 2027 QazRikai</div>
+</div>
+</footer>
+</div>
+<script>
+// Тексты этой страницы. Ключ стоит в data-t или data-attr нужного элемента. Общие тексты (меню и подвал) лежат в assets/site.js.
+window.PAGE = {
+ "ru": {
+  "h1": "Конфиденциальность",
+  "h2": "без слежки",
+  "lead": "Расширение не собирает данные о вас. Текст, который вы читаете, остаётся в вашем браузере.",
+  "t1": "Расширение",
+  "a": "Что оно читает",
+  "a1": "Чтобы показать перевод, расширение читает текст рядом с курсором и ищет слово в словаре, который лежит внутри самого расширения. Этот текст не сохраняется и никуда не отправляется.",
+  "a2": "Расширение не собирает личные данные, историю посещений и статистику.",
+  "e": "Почему работает на всех сайтах",
+  "e1": "Казахское слово может встретиться на любой странице. Кроме этого, расширению нужно только разрешение хранить настройки.",
+  "t2": "Сайт и форма",
+  "f": "Что приходит через форму",
+  "f1": "Если вы отправляете слово или отзыв, мы получаем то, что вы написали, и язык страницы. Если вы приложили скриншот, мы получаем и его. Адрес почты указывать необязательно, он нужен только для ответа.",
+  "f2": "Форма работает через сервисы Google. Мы не продаём эти данные и не передаём их для рекламы.",
+  "s": "Что делает сам сайт",
+  "s1": "Запоминает в вашем браузере выбранный язык. Шрифты загружаются с серверов Google.",
+  "cw": "Использование данных соответствует правилам Chrome Web Store о данных пользователей (User Data Policy), включая требования Limited Use.",
+  "b": "Что оно хранит",
+  "b1": "Только ваши настройки. Они остаются в вашем браузере:",
+  "k": "Следит ли оно за клавиатурой",
+  "k1": "Нет. Расширение проверяет только, нажата ли клавиша Ctrl (на Mac также Cmd), и лишь для одного: если вы сами выбрали в настройках показ перевода по Ctrl.",
+  "k2": "То, что вы печатаете, оно не записывает и никуда не передаёт.",
+  "g": "Что происходит с присланным словом",
+  "g1": "Автоматически в словарь ничего не попадает. Присланные слова мы разбираем и подходящие включаем в следующие версии.",
+  "g2": "По вопросам о ваших данных пишите:",
+  "bl0": "на какой язык переводить и на каком языке показывать меню;",
+  "bl1": "где появляется окно с переводом: рядом с курсором или в углу экрана;",
+  "bl2": "когда оно появляется: сразу при наведении или только пока вы держите клавишу Ctrl;",
+  "bl3": "показывать ли, из каких окончаний состоит слово;",
+  "bl4": "включено ли расширение.",
+  "title": "QazRikai: Конфиденциальность",
+  "description": "Расширение не собирает данные о вас. Текст, который вы читаете, остаётся в вашем браузере."
+ },
+ "kk": {
+  "h1": "Құпиялық саясаты",
+  "h2": "сізді бақыламаймыз",
+  "lead": "Кеңейтім сіз туралы дерек жинамайды. Оқып отырған мәтініңіз браузеріңізде қалады.",
+  "t1": "Кеңейтім",
+  "a": "Нені оқиды",
+  "a1": "Аударманы көрсету үшін кеңейтім меңзердің қасындағы мәтінді оқып, сөзді өз ішіндегі сөздіктен іздейді. Бұл мәтін сақталмайды және ешқайда жіберілмейді.",
+  "a2": "Кеңейтім жеке деректерді, кірген беттер тарихын және статистиканы жинамайды.",
+  "e": "Неге барлық сайтта жұмыс істейді",
+  "e1": "Қазақ сөзі кез келген бетте кездесуі мүмкін. Бұдан басқа кеңейтімге тек баптауларды сақтауға рұқсат керек.",
+  "t2": "Сайт және форма",
+  "f": "Форма арқылы не келеді",
+  "f1": "Сөз немесе пікір жіберсеңіз, біз сіз жазған мәтінді және беттің тілін аламыз. Скриншот қоссаңыз, оны да аламыз. Email көрсету міндетті емес, ол тек жауап беру үшін керек.",
+  "f2": "Форма Google сервистері арқылы жұмыс істейді. Біз бұл деректерді сатпаймыз және жарнама үшін бермейміз.",
+  "s": "Сайттың өзі не істейді",
+  "s1": "Таңдаған тіліңізді браузеріңізде есте сақтайды. Қаріптер Google серверлерінен жүктеледі.",
+  "cw": "Деректерді пайдалану Chrome Web Store дүкенінің пайдаланушы деректері саясатына (User Data Policy), соның ішінде Limited Use талаптарына сай келеді.",
+  "b": "Нені сақтайды",
+  "b1": "Тек сіздің баптауларыңызды. Олар браузеріңізде қалады:",
+  "k": "Пернетақтаны бақылай ма",
+  "k1": "Жоқ. Кеңейтім тек Ctrl пернесінің (Mac-та Cmd пернесінің де) басылғанын тексереді, ол да бір ғана жағдай үшін: баптауларда аударманы Ctrl арқылы көрсетуді өзіңіз таңдасаңыз.",
+  "k2": "Не теріп жатқаныңызды ол жазып алмайды және ешқайда жібермейді.",
+  "g": "Жіберілген сөзбен не болады",
+  "g1": "Сөздікке ештеңе автоматты түрде қосылмайды. Жіберілген сөздерді біз қарап шығып, лайықтысын келесі нұсқаларға енгіземіз.",
+  "g2": "Деректеріңіз туралы сұрақтар бойынша жазыңыз:",
+  "bl0": "қай тілге аудару және мәзірді қай тілде көрсету;",
+  "bl1": "аударма терезесі қайда шығады: меңзердің қасында ма, экранның бұрышында ма;",
+  "bl2": "ол қашан шығады: меңзерді апарғанда бірден бе, әлде тек Ctrl пернесін басып тұрғанда ма;",
+  "bl3": "сөздің қандай жалғаулардан тұратынын көрсету керек пе;",
+  "bl4": "кеңейтім қосулы ма.",
+  "title": "QazRikai: Құпиялық саясаты",
+  "description": "Кеңейтім сіз туралы дерек жинамайды. Оқып отырған мәтініңіз браузеріңізде қалады."
+ },
+ "en": {
+  "h1": "Privacy",
+  "h2": "no tracking",
+  "lead": "The extension does not collect data about you. The text you read stays in your browser.",
+  "t1": "The extension",
+  "a": "What it reads",
+  "a1": "To show a translation, the extension reads the text near the cursor and looks the word up in a dictionary stored inside the extension itself. This text is not saved and not sent anywhere.",
+  "a2": "The extension does not collect personal data, browsing history or usage statistics.",
+  "e": "Why it runs on every site",
+  "e1": "A Kazakh word can turn up on any page. Apart from that, the extension only needs permission to store its settings.",
+  "t2": "The site and the form",
+  "f": "What the form sends us",
+  "f1": "If you send a word or feedback, we receive what you wrote and the page language. If you attach a screenshot, we receive it too. Your email address is optional and is used only to reply.",
+  "f2": "The form runs on Google services. We do not sell this data or share it for advertising.",
+  "s": "What the site itself does",
+  "s1": "It remembers your chosen language in your browser. Fonts are loaded from Google servers.",
+  "cw": "Our use of data complies with the Chrome Web Store User Data Policy, including the Limited Use requirements.",
+  "b": "What it stores",
+  "b1": "Only your settings. They stay in your browser:",
+  "k": "Does it watch the keyboard",
+  "k1": "No. The extension only checks whether the Ctrl key (or Cmd on a Mac) is pressed, and for one purpose: when you have chosen in the settings to show translations with Ctrl.",
+  "k2": "It does not record what you type or send it anywhere.",
+  "g": "What happens to a word you send",
+  "g1": "Nothing is added to the dictionary automatically. We review the words people send and include suitable ones in later versions.",
+  "g2": "Questions about your data? Write to:",
+  "bl0": "which language to translate into, and the menu language;",
+  "bl1": "where the translation popup appears: next to the cursor or in a corner of the screen;",
+  "bl2": "when it appears: as soon as you hover, or only while you hold the Ctrl key;",
+  "bl3": "whether to show which endings a word is made of;",
+  "bl4": "whether the extension is on.",
+  "title": "QazRikai: Privacy",
+  "description": "The extension does not collect data about you. The text you read stays in your browser."
+ },
+ "ja": {
+  "h1": "プライバシー",
+  "h2": "追跡しません",
+  "lead": "拡張機能があなたのデータを収集することはありません。読んでいるテキストは、お使いのブラウザの中に残ります。",
+  "t1": "拡張機能",
+  "a": "読み取るもの",
+  "a1": "訳を表示するために、カーソル付近のテキストを読み取り、拡張機能の中にある辞書で単語を探します。このテキストは保存されず、どこにも送信されません。",
+  "a2": "個人情報、閲覧履歴、利用統計は収集しません。",
+  "e": "すべてのサイトで動作する理由",
+  "e1": "カザフ語の単語は、どのページにも出てくる可能性があるからです。そのほかに必要な権限は、設定の保存だけです。",
+  "t2": "サイトとフォーム",
+  "f": "フォームで届くもの",
+  "f1": "単語やご意見を送ると、入力した内容とページの言語が届きます。スクリーンショットを添付した場合は、それも届きます。メールアドレスの入力は任意で、返信にのみ使います。",
+  "f2": "フォームはGoogleのサービスで動いています。このデータを販売したり、広告のために提供したりすることはありません。",
+  "s": "サイトの動作",
+  "s1": "選んだ言語をブラウザに記憶します。フォントは、Googleのサーバーから読み込まれます。",
+  "cw": "データの利用は、Chrome Web Storeのユーザーデータポリシー（User Data Policy）に、Limited Useの要件を含めて準拠しています。",
+  "b": "保存するもの",
+  "b1": "設定だけです。お使いのブラウザの中に残ります。",
+  "k": "キーボードを監視しますか",
+  "k1": "いいえ。確認するのはCtrlキー（MacではCmdキーも）が押されているかどうかだけです。設定で「Ctrlキーで訳を表示」を選んだ場合にのみ使います。",
+  "k2": "入力した内容を記録したり、どこかに送信したりすることはありません。",
+  "g": "送られた単語はどうなりますか",
+  "g1": "辞書に自動で追加されることはありません。送られた単語はこちらで検討し、適切なものを次のバージョンに取り入れます。",
+  "g2": "データに関するお問い合わせ：",
+  "bl0": "翻訳する言語と、メニューの表示言語",
+  "bl1": "訳のウィンドウを出す場所（カーソルのそば、または画面の隅）",
+  "bl2": "訳を出すタイミング（カーソルを合わせたらすぐ、またはCtrlキーを押している間だけ）",
+  "bl3": "単語がどの語尾でできているかを表示するかどうか",
+  "bl4": "拡張機能のオン・オフ",
+  "title": "QazRikai: プライバシー",
+  "description": "拡張機能があなたのデータを収集することはありません。読んでいるテキストは、お使いのブラウザの中に残ります。"
+ }
+};
+</script>
+<script src="assets/site.js"></script>
 </body>
 </html>
