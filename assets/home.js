@@ -117,7 +117,8 @@ QR.onLang(draw);
     v.parentNode.replaceChild(n, v);
   }
   QR.onLang(fit);
-  if (phone.addEventListener) phone.addEventListener('change', fit);
+  // Поворот телефона не должен сбрасывать ролик, который сейчас идёт
+  if (phone.addEventListener) phone.addEventListener('change', function () { if (film().paused) fit(); });
   // Кнопки плеера возвращаются по касанию, на паузе, в конце и при ошибке
   ['click', 'pause', 'ended', 'error'].forEach(function (n) {
     box.addEventListener(n, function (e) { if (e.target === film()) e.target.controls = true; }, true);
