@@ -98,15 +98,26 @@ setInterval(function () {
 QR.onLang(draw);
 })();
 
-// Телефон: кнопка «Смотреть видео» прокручивает к ролику и сразу его включает
+// Телефон: на главной вертикальный ролик, а кнопка «Смотреть видео» прокручивает к нему и сразу включает
 (function () {
-  var b = document.getElementById('watch');
-  if (b) b.addEventListener('click', function (e) {
-    var box = document.getElementById('video'), v = box && box.querySelector('video');
-    if (!v) return;
+  var box = document.getElementById('video'), btn = document.getElementById('watch');
+  if (!box) return;
+  var phone = window.matchMedia('(max-width:880px) and (hover:none)');
+  function film() { return box.querySelector('video'); }
+  function fit() {
+    var v = film(), t = phone.matches ? 'Tall' : '', src = QR.text('video' + t);
+    if (v.getAttribute('src') === src) return;
+    v.pause();
+    var n = v.cloneNode(false);
+    n.poster = QR.text('poster' + t); n.src = src;
+    v.parentNode.replaceChild(n, v);
+  }
+  QR.onLang(fit);
+  if (phone.addEventListener) phone.addEventListener('change', fit);
+  if (btn) btn.addEventListener('click', function (e) {
     e.preventDefault();
-    box.scrollIntoView({ behavior: 'smooth' });
-    var p = v.play();
+    var v = film(), p = v.play();
     if (p && p.catch) p.catch(function () {});
+    v.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 })();
