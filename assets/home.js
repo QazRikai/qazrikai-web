@@ -104,9 +104,12 @@ QR.onLang(draw);
   if (!box) return;
   var phone = window.matchMedia('(max-width:880px) and (hover:none)');
   function film() { return box.querySelector('video'); }
+  // Без playsinline iPhone сам открывает ролик на весь экран, когда нажимают ▶ на нём
+  function inline(v, on) { if (on) v.setAttribute('playsinline', ''); else v.removeAttribute('playsinline'); }
   function fit() {
     var v = film(), t = phone.matches ? 'Tall' : '', src = QR.text('video' + t);
     v.controls = true;
+    inline(v, !phone.matches);
     if (v.getAttribute('src') === src) return;
     v.pause();
     var n = v.cloneNode(false);
@@ -119,9 +122,20 @@ QR.onLang(draw);
   ['click', 'pause', 'ended', 'error'].forEach(function (n) {
     box.addEventListener(n, function (e) { if (e.target === film()) e.target.controls = true; }, true);
   });
+  // Android и iPad: то же самое командой. «Смотреть видео» включает ролик внутри страницы
+  box.addEventListener('play', function (e) {
+    var v = e.target;
+    if (v !== film() || !phone.matches || v.hasAttribute('playsinline') || /iPhone|iPod/.test(navigator.userAgent)) return;
+    if (!v.requestFullscreen || document.fullscreenElement) return;
+    var p = v.requestFullscreen();
+    if (p && p.catch) p.catch(function () {});
+  }, true);
+  box.addEventListener('ended', function (e) { if (e.target === film()) inline(e.target, !phone.matches); }, true);
   if (btn) btn.addEventListener('click', function (e) {
     e.preventDefault();
-    var v = film(), p = v.play();
+    var v = film();
+    inline(v, true);
+    var p = v.play();
     // Safari не убирает кнопки плеера, если ролик включила страница: начинаем без них
     v.controls = false;
     if (p && p.catch) p.catch(function () { v.controls = true; });
