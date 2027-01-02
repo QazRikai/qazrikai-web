@@ -106,6 +106,7 @@ QR.onLang(draw);
   function film() { return box.querySelector('video'); }
   function fit() {
     var v = film(), t = phone.matches ? 'Tall' : '', src = QR.text('video' + t);
+    v.controls = true;
     if (v.getAttribute('src') === src) return;
     v.pause();
     var n = v.cloneNode(false);
@@ -114,10 +115,16 @@ QR.onLang(draw);
   }
   QR.onLang(fit);
   if (phone.addEventListener) phone.addEventListener('change', fit);
+  // Кнопки плеера возвращаются по касанию, на паузе, в конце и при ошибке
+  ['click', 'pause', 'ended', 'error'].forEach(function (n) {
+    box.addEventListener(n, function (e) { if (e.target === film()) e.target.controls = true; }, true);
+  });
   if (btn) btn.addEventListener('click', function (e) {
     e.preventDefault();
     var v = film(), p = v.play();
-    if (p && p.catch) p.catch(function () {});
+    // Safari не убирает кнопки плеера, если ролик включила страница: начинаем без них
+    v.controls = false;
+    if (p && p.catch) p.catch(function () { v.controls = true; });
     v.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 })();
