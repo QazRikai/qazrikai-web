@@ -97,3 +97,16 @@ setInterval(function () {
 }, 2900);
 QR.onLang(draw);
 })();
+
+// Телефон: кнопка «Смотреть видео» прокручивает к ролику и сразу его включает
+(function () {
+  var b = document.getElementById('watch');
+  if (b) b.addEventListener('click', function (e) {
+    var box = document.getElementById('video'), v = box && box.querySelector('video');
+    if (!v) return;
+    e.preventDefault();
+    box.scrollIntoView({ behavior: 'smooth' });
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  });
+})();
